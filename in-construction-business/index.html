@@ -233,6 +233,86 @@ header.nav .wrap{display:flex;align-items:center;justify-content:space-between;w
 .preview .tip{font-size:13px;color:var(--muted);margin-top:10px}
 .err{color:#c0392b;font-size:13px;margin-bottom:10px;display:none}
 
+/* ===== watch it go up (pinned build) ===== */
+.build{position:relative;background:var(--dark3);color:#fff;overflow:hidden}
+.build-in{min-height:100vh;display:grid;grid-template-columns:.8fr 1.2fr;gap:40px;align-items:center;max-width:1200px;margin:0 auto;padding:90px 24px}
+.build h2{font-size:52px;text-transform:uppercase;margin-bottom:12px}
+.build .lede{color:rgba(255,255,255,.65);margin-bottom:26px}
+.stages{display:grid;gap:10px}
+.stage{display:flex;gap:14px;align-items:center;padding:14px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03);opacity:.35;transition:all .5s ease}
+.stage.on{opacity:1;border-color:rgba(var(--accent-rgb),.5);background:rgba(var(--accent-rgb),.1)}
+.stage .ic{flex:none;width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:rgba(255,255,255,.07);color:var(--accent)}
+.stage b{display:block;font-family:var(--display);font-size:22px;text-transform:uppercase;line-height:1.1}
+.stage small{color:rgba(255,255,255,.55);font-size:13px}
+.build-svg{position:relative;background:radial-gradient(ellipse at 50% 30%,#13304c,#081120 70%);border-radius:20px;border:1px solid rgba(255,255,255,.08);padding:10px;box-shadow:0 40px 80px rgba(0,0,0,.4)}
+.build-svg svg{width:100%;height:auto;display:block}
+.build-tag{position:absolute;top:18px;left:18px;background:rgba(0,0,0,.55);backdrop-filter:blur(6px);border:1px solid rgba(var(--accent-rgb),.5);border-radius:100px;padding:7px 14px;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.build-tag b{color:var(--accent)}
+.build-pct{position:absolute;right:18px;top:14px;font-family:var(--display);font-size:44px;font-weight:800;color:rgba(255,255,255,.9)}
+.build-note{font-size:12px;color:rgba(255,255,255,.4);margin-top:14px}
+
+/* ===== driveway designer ===== */
+.paver{padding:100px 0;background:var(--cream)}
+.paver-row{display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:center}
+.scene{position:relative;border-radius:20px;overflow:hidden;box-shadow:0 40px 80px rgba(13,27,42,.18);background:#cfe3f2}
+.scene svg{width:100%;height:auto;display:block}
+.scene .chip{position:absolute;left:16px;bottom:16px;background:rgba(13,27,42,.82);color:#fff;border-radius:100px;padding:8px 14px;font-size:13px;font-weight:600;backdrop-filter:blur(6px)}
+.scene .chip b{color:var(--accent)}
+.paver h2{font-size:52px;text-transform:uppercase;color:var(--dark);margin-bottom:12px}
+.paver .lede{color:var(--muted);margin-bottom:24px}
+.opt-h{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:18px 0 10px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{border:2px solid #ddd6cb;background:#fff;border-radius:12px;padding:8px 12px 8px 8px;display:flex;align-items:center;gap:10px;font:600 14px var(--body);cursor:pointer;transition:.2s}
+.opt:hover{border-color:var(--accent)}
+.opt.on{border-color:var(--accent);box-shadow:0 0 0 3px rgba(var(--accent-rgb),.18)}
+.opt .sw{width:34px;height:34px;border-radius:8px;background-size:cover;flex:none;border:1px solid rgba(0,0,0,.1)}
+.opt.col .sw{border-radius:50%}
+.paver .btn{margin-top:26px}
+
+/* ===== live phone ===== */
+.phone-box{margin:26px 0 10px}
+.phone{width:300px;max-width:100%;border-radius:38px;background:#0b0f14;padding:11px;box-shadow:0 30px 70px rgba(13,27,42,.28),inset 0 0 0 2px #2a3340}
+.screen{border-radius:28px;overflow:hidden;background:#E9E2D9}
+.wa-head{background:#075E54;color:#fff;display:flex;align-items:center;gap:10px;padding:26px 12px 10px}
+.wa-head .av{width:32px;height:32px;border-radius:50%;background:var(--accent);display:grid;place-items:center;color:#fff;font-size:13px}
+.wa-head b{display:block;font-size:13.5px}.wa-head small{font-size:11px;opacity:.8}
+.wa-body{height:330px;padding:12px 9px;display:flex;flex-direction:column;justify-content:flex-end;gap:7px;overflow:hidden;background-image:radial-gradient(#d8cfc3 1px,transparent 1px);background-size:18px 18px}
+.wa-in{align-self:flex-start;max-width:84%;background:#fff;border-radius:10px 10px 10px 2px;padding:7px 10px;font-size:12.3px;box-shadow:0 1px 1px rgba(0,0,0,.1)}
+.wa-msg{align-self:flex-end;max-width:92%;background:#DCF8C6;border-radius:10px 10px 2px 10px;padding:8px 10px 17px;font-size:12.3px;line-height:1.42;white-space:pre-wrap;position:relative;box-shadow:0 1px 1px rgba(0,0,0,.1)}
+.wa-msg .t{position:absolute;right:8px;bottom:3px;font-size:10px;color:#667}
+.wa-msg.empty{color:#7a8a7a;font-style:italic}
+.wa-msg .hl{background:rgba(var(--accent-rgb),.3);border-radius:3px;animation:hl 1.2s ease-out forwards}
+@keyframes hl{to{background:transparent}}
+.wa-foot{background:#F0F0F0;padding:9px;display:flex;gap:8px;align-items:center}
+.wa-foot .in{flex:1;background:#fff;border-radius:20px;padding:8px 13px;font-size:12px;color:#999}
+.wa-foot .send{width:34px;height:34px;border-radius:50%;background:#25D366;color:#fff;display:grid;place-items:center;font-size:13px}
+.phone-cap{font-size:13px;color:var(--muted);margin-top:12px}
+.steps-bar{display:flex;gap:6px;margin-bottom:18px}
+.steps-bar i{flex:1;height:5px;border-radius:5px;background:#e5ded3;overflow:hidden;position:relative}
+.steps-bar i::after{content:'';position:absolute;inset:0;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .5s ease}
+.steps-bar i.on::after{transform:none}
+
+@media (max-width:1000px){
+  .build-in,.paver-row{grid-template-columns:1fr}
+  .build-in{min-height:auto;padding:80px 20px 40px;gap:20px}
+  .contact .info{order:2}
+}
+@media (max-width:768px){
+  .build h2,.paver h2{font-size:34px}
+  .build-in{padding:76px 16px 24px;gap:16px;min-height:100svh;align-content:center}
+  .build-in>div:first-child{order:2}
+  .build .lede{display:none}
+  .build h2{font-size:28px;margin-bottom:10px}
+  .stages{grid-template-columns:repeat(5,1fr);gap:6px}
+  .stage{flex-direction:column;padding:8px 3px;gap:6px;text-align:center}
+  .stage small{display:none}.stage b{font-size:10.5px;line-height:1.15}
+  .stage .ic{width:30px;height:30px;font-size:13px}
+  .build-pct{font-size:30px}
+  .build-tag{font-size:10.5px;top:12px;left:12px}
+  .build-note{display:none}
+  .phone{margin:0 auto}
+}
+
 /* footer */
 footer{background:var(--dark);color:#fff;border-top:3px solid var(--accent);padding:64px 0 0}
 .f-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;padding-bottom:40px}
@@ -377,6 +457,55 @@ footer{background:var(--dark);color:#fff;border-top:3px solid var(--accent);padd
   </div>
 </section>
 
+<section class="paver" id="driveway">
+  <div class="wrap paver-row">
+    <div class="scene" data-aos="fade-up">
+      <svg viewBox="0 0 800 520" id="sceneSvg" role="img" aria-label="Your driveway, live preview">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fd0f0"/><stop offset="1" stop-color="#e3f1fa"/></linearGradient>
+          <linearGradient id="depth" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".38"/><stop offset=".55" stop-color="#000" stop-opacity=".08"/><stop offset="1" stop-color="#fff" stop-opacity=".06"/></linearGradient>
+          <pattern id="pave" patternUnits="userSpaceOnUse" width="40" height="40"><g id="paveTile"></g></pattern>
+          <clipPath id="layClip"><rect id="layRect" x="0" y="0" width="800" height="520"/></clipPath>
+        </defs>
+        <rect width="800" height="520" fill="url(#sky)"/>
+        <circle cx="690" cy="80" r="38" fill="#fff6c9" opacity=".9"/>
+        <!-- lawn -->
+        <rect y="330" width="800" height="190" fill="#7cae5a"/>
+        <rect y="330" width="800" height="12" fill="#6a9a4b"/>
+        <!-- house -->
+        <rect x="170" y="170" width="460" height="168" fill="#f4efe6"/>
+        <polygon points="140,178 400,72 660,178" fill="#3b4652"/>
+        <polygon points="150,178 400,84 650,178" fill="#4a5664"/>
+        <rect x="300" y="226" width="200" height="112" fill="#d9d3c8"/>
+        <g fill="#c5beb2"><rect x="306" y="234" width="188" height="14"/><rect x="306" y="254" width="188" height="14"/><rect x="306" y="274" width="188" height="14"/><rect x="306" y="294" width="188" height="14"/><rect x="306" y="314" width="188" height="14"/></g>
+        <rect x="196" y="214" width="76" height="62" fill="#8fc3e6" stroke="#fff" stroke-width="6"/>
+        <rect x="528" y="214" width="76" height="62" fill="#8fc3e6" stroke="#fff" stroke-width="6"/>
+        <rect x="170" y="330" width="460" height="8" fill="#cfc7ba"/>
+        <!-- bushes -->
+        <g fill="#5b8f3f"><circle cx="190" cy="335" r="22"/><circle cx="225" cy="340" r="18"/><circle cx="600" cy="336" r="22"/><circle cx="570" cy="341" r="17"/></g>
+        <!-- driveway -->
+        <polygon points="300,338 500,338 640,520 160,520" fill="#9b968e"/>
+        <g clip-path="url(#layClip)">
+          <polygon points="300,338 500,338 640,520 160,520" fill="url(#pave)"/>
+          <polygon points="300,338 500,338 640,520 160,520" fill="url(#depth)"/>
+        </g>
+        <polygon points="300,338 500,338 640,520 160,520" fill="none" stroke="#6f6a62" stroke-width="4"/>
+      </svg>
+      <span class="chip" id="paveChip">Herringbone · <b>Charcoal</b></span>
+    </div>
+    <div data-aos="fade-up" data-aos-delay="100">
+      <div class="label">Design your driveway</div>
+      <h2>See it before we lay it</h2>
+      <p class="lede">Pick a pattern and a colour and watch it go down. When you're happy, send it with your quote request so we know exactly what you're after.</p>
+      <div class="opt-h">Pattern</div>
+      <div class="opts" id="patOpts"></div>
+      <div class="opt-h">Colour</div>
+      <div class="opts" id="colOpts"></div>
+      <a href="#quote" class="btn" id="paveQuote">Quote this driveway <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+  </div>
+</section>
+
 <section class="process" id="process">
   <div class="wrap">
     <div class="center" data-aos="fade-up">
@@ -389,6 +518,66 @@ footer{background:var(--dark);color:#fff;border-top:3px solid var(--accent);padd
       <div class="process-step" data-aos="fade-up" data-aos-delay="120"><div class="num">02</div><h3>Site visit</h3><p>We come out, walk the site with you and measure up. No charge, and no pressure to go ahead.</p></div>
       <div class="process-step" data-aos="fade-up" data-aos-delay="240"><div class="num">03</div><h3>Written quote</h3><p>You get a clear quote on WhatsApp with every line explained, so there are no surprises when the invoice comes.</p></div>
       <div class="process-step" data-aos="fade-up" data-aos-delay="360"><div class="num">04</div><h3>Build &amp; handover</h3><p>We build to schedule and keep you updated. At the end we walk you through the finished job.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="build dots" id="build">
+  <div class="build-in" id="buildIn">
+    <div>
+      <div class="label">Watch it go up</div>
+      <h2>From slab to roof</h2>
+      <p class="lede">Scroll to build the house. You get a WhatsApp update with photos at every one of these stages.</p>
+      <div class="stages" id="stages">
+        <div class="stage" data-at="0"><span class="ic"><i class="fa-solid fa-ruler-combined"></i></span><div><b>Site visit &amp; quote</b><small>We measure up and send a written quote</small></div></div>
+        <div class="stage" data-at=".15"><span class="ic"><i class="fa-solid fa-layer-group"></i></span><div><b>Foundations &amp; slab</b><small>Trenches, steel and a level concrete slab</small></div></div>
+        <div class="stage" data-at=".38"><span class="ic"><i class="fa-solid fa-trowel-bricks"></i></span><div><b>Brickwork</b><small>Walls up, windows and doors framed</small></div></div>
+        <div class="stage" data-at=".66"><span class="ic"><i class="fa-solid fa-house-chimney"></i></span><div><b>Roof</b><small>Trusses, then tiles or sheeting</small></div></div>
+        <div class="stage" data-at=".9"><span class="ic"><i class="fa-solid fa-key"></i></span><div><b>Handover</b><small>We walk you through it and hand you the keys</small></div></div>
+      </div>
+    </div>
+    <div class="build-svg">
+      <span class="build-tag">Stage: <b id="stageName">Site visit</b></span>
+      <span class="build-pct"><span id="pct">0</span>%</span>
+      <svg viewBox="0 0 700 460" aria-label="A house being built as you scroll">
+        <defs>
+          <pattern id="brick" patternUnits="userSpaceOnUse" width="28" height="14"><rect width="28" height="14" fill="#a85a3c"/><rect x="0" y="0" width="27" height="6" fill="#c46b45"/><rect x="-14" y="7" width="27" height="6" fill="#bd6440"/><rect x="14" y="7" width="27" height="6" fill="#c46b45"/></pattern>
+          <pattern id="tiles" patternUnits="userSpaceOnUse" width="24" height="16"><rect width="24" height="16" fill="#3a3f47"/><path d="M0 16 Q6 6 12 16 Q18 6 24 16" fill="#4a515b"/></pattern>
+          <clipPath id="wallClip"><rect id="wallRect" x="0" y="380" width="700" height="0"/></clipPath>
+          <clipPath id="tileClip"><rect id="tileRect" x="0" y="100" width="0" height="200"/></clipPath>
+        </defs>
+        <!-- ground -->
+        <rect x="0" y="380" width="700" height="80" fill="#3b2e22"/>
+        <rect x="0" y="380" width="700" height="8" fill="#5a4632"/>
+        <!-- pegs + string line (site visit) -->
+        <g id="pegs" stroke="#F4821F" stroke-width="3"><line x1="140" y1="380" x2="140" y2="350"/><line x1="560" y1="380" x2="560" y2="350"/><line x1="140" y1="356" x2="560" y2="356" stroke-dasharray="6 6" stroke-width="2"/></g>
+        <!-- slab -->
+        <rect id="slab" x="130" y="366" width="440" height="16" fill="#9aa0a6" transform-origin="350 374"/>
+        <!-- walls -->
+        <g clip-path="url(#wallClip)">
+          <rect x="150" y="220" width="400" height="148" fill="url(#brick)"/>
+          <rect x="190" y="255" width="70" height="60" fill="#13202e"/>
+          <rect x="440" y="255" width="70" height="60" fill="#13202e"/>
+          <rect x="315" y="275" width="70" height="93" fill="#13202e"/>
+        </g>
+        <!-- trusses -->
+        <g id="truss" fill="none" stroke="#d6b27a" stroke-width="5" stroke-linejoin="round">
+          <path d="M130 222 L350 110 L570 222 Z"/><path d="M240 222 L350 110 L460 222"/><path d="M350 110 L350 222"/>
+        </g>
+        <!-- roof tiles -->
+        <g clip-path="url(#tileClip)"><polygon points="118,226 350,104 582,226" fill="url(#tiles)"/></g>
+        <!-- finish: glazing, door, lights -->
+        <g id="finish" opacity="0">
+          <rect x="194" y="259" width="62" height="52" fill="#ffd98a"/><line x1="225" y1="259" x2="225" y2="311" stroke="#fff" stroke-width="3"/>
+          <rect x="444" y="259" width="62" height="52" fill="#ffd98a"/><line x1="475" y1="259" x2="475" y2="311" stroke="#fff" stroke-width="3"/>
+          <rect x="319" y="279" width="62" height="89" fill="#6b4a2f"/><circle cx="370" cy="326" r="4" fill="#ffd98a"/>
+          <rect x="300" y="368" width="100" height="12" fill="#c9c3b8"/>
+          <g fill="#5b8f3f"><circle cx="150" cy="372" r="16"/><circle cx="178" cy="376" r="12"/><circle cx="552" cy="372" r="16"/><circle cx="526" cy="376" r="12"/></g>
+        </g>
+        <!-- crane hook for fun -->
+        <g id="crane" stroke="#F4821F" stroke-width="4" fill="none"><line x1="640" y1="20" x2="640" y2="380"/><line x1="470" y1="30" x2="690" y2="30"/><line id="cable" x1="520" y1="30" x2="520" y2="120" stroke-width="2"/><rect id="load" x="508" y="120" width="24" height="16" fill="#c46b45" stroke="none"/></g>
+      </svg>
+      <p class="build-note">Illustration. Stage timing depends on the job.</p>
     </div>
   </div>
 </section>
@@ -467,7 +656,15 @@ footer{background:var(--dark);color:#fff;border-top:3px solid var(--accent);padd
     <div class="info" data-aos="fade-up">
       <div class="label">Get in touch</div>
       <h2>Tell us about your project</h2>
-      <p>The more we know upfront, the faster your quote. Answer a few quick questions and it lands on our WhatsApp with everything we need.</p>
+      <p>The more we know upfront, the faster your quote. Answer a few quick questions and watch your message write itself below.</p>
+      <div class="phone-box">
+        <div class="phone"><div class="screen">
+          <div class="wa-head"><span class="av"><i class="fa-solid fa-helmet-safety"></i></span><div><b>In Construction Business</b><small>Business account</small></div></div>
+          <div class="wa-body"><div class="wa-in">Hi! Tell us about your project and we'll set up a free site visit 👷</div><div class="wa-msg empty" id="waMsg">Pick a project type to start…</div></div>
+          <div class="wa-foot"><span class="in">Message</span><span class="send"><i class="fa-solid fa-paper-plane"></i></span></div>
+        </div></div>
+        <p class="phone-cap"><i class="fa-solid fa-eye"></i> Live preview: exactly what we receive</p>
+      </div>
       <a class="bigph" href="tel:+27737176052"><i class="fa-solid fa-phone"></i> 073 717 6052</a>
       <a class="line" href="https://wa.me/27737176052"><i class="fa-brands fa-whatsapp"></i> WhatsApp us directly</a>
       <a class="line" href="mailto:frankndlela@gmail.com"><i class="fa-solid fa-envelope"></i> frankndlela@gmail.com</a>
@@ -481,6 +678,7 @@ footer{background:var(--dark);color:#fff;border-top:3px solid var(--accent);padd
 
     <form class="qform" id="qform" novalidate data-aos="fade-up" data-aos-delay="100">
       <div id="formBody">
+        <div class="steps-bar" aria-hidden="true"><i id="s1"></i><i id="s2"></i><i id="s3"></i><i id="s4"></i></div>
         <h3>Quote request</h3>
         <p class="sub">Takes about a minute. Nothing is sent until you press send in WhatsApp.</p>
         <div class="types" role="radiogroup" aria-label="Project type">
@@ -544,6 +742,7 @@ footer{background:var(--dark);color:#fff;border-top:3px solid var(--accent);padd
 <a class="call-fab" href="https://wa.me/27737176052" aria-label="WhatsApp us"><i class="fa-brands fa-whatsapp"></i><span class="tip">WhatsApp us</span></a>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
 <script src="https://unpkg.com/splitting@1.0.6/dist/splitting.min.js"></script>
 <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
@@ -664,6 +863,102 @@ $('qform').addEventListener('submit', e => {
   $('formBody').style.display = 'none'; $('preview').classList.add('show');
 });
 $('edit').addEventListener('click', () => { $('preview').classList.remove('show'); $('formBody').style.display = 'block'; });
+
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp = v => Math.max(0, Math.min(1, v));
+
+// ===== live WhatsApp phone + step bar =====
+const escH = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+let lastLive = '';
+function composeLive() {
+  const type = radio('type'); if (!type) return '';
+  const out = [`Hi In Construction Business, I'd like a quote.`, '', `Project: ${type}`];
+  const loc = $('loc').value.trim(); if (loc) out.push(`Site: ${loc}`);
+  out.push(`Size: ${$('size').value}`);
+  if (radio('when')) out.push(`Start: ${radio('when')}`);
+  if (radio('plans')) out.push(`Plans: ${radio('plans')}`);
+  const m = $('msg').value.trim(); if (m) out.push(`Notes: ${m}`);
+  const n = $('name').value.trim(), p = $('phone').value.trim();
+  if (n || p) out.push(''); if (n) out.push(`Name: ${n}`); if (p) out.push(`Phone: ${p}`);
+  return out.join('\n');
+}
+function live() {
+  const text = composeLive(), el = $('waMsg'), d = new Date();
+  const hh = `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+  if (!text) { el.className = 'wa-msg empty'; el.textContent = 'Pick a project type to start…'; }
+  else { const prev = lastLive.split('\n'); el.className = 'wa-msg'; el.innerHTML = text.split('\n').map(l => !l || prev.includes(l) ? escH(l) : `<span class="hl">${escH(l)}</span>`).join('\n') + `<span class="t">${hh} ✓✓</span>`; }
+  lastLive = text;
+  [!!radio('type'), !!$('loc').value.trim(), !!($('name').value.trim() && $('phone').value.trim()), !!radio('when')].forEach((v, i) => $('s' + (i + 1)).classList.toggle('on', v));
+}
+$('qform').addEventListener('input', live); $('qform').addEventListener('change', live);
+document.querySelectorAll('[data-type]').forEach(a => a.addEventListener('click', () => setTimeout(live, 0)));
+
+// ===== driveway designer =====
+const PATS = { herringbone: 'Herringbone', stretcher: 'Stretcher bond', basket: 'Basket weave', concrete: 'Brushed concrete' };
+const COLS = { Charcoal: ['#50545b', '#44484e', '#2b2d31'], Sand: ['#d1bb92', '#c4ac80', '#9d8763'], Terracotta: ['#b8693f', '#a95c37', '#7a3f24'], Grey: ['#a1a5aa', '#93979c', '#6e7277'] };
+let pat = 'herringbone', col = 'Charcoal';
+function bricks(p) {
+  const r = [], wrap = (x, y, w, h) => { for (const dx of [-40, 0, 40]) for (const dy of [-40, 0, 40]) r.push([x + dx, y + dy, w, h]); };
+  if (p === 'herringbone') [[0, 0], [10, 10], [20, 20], [30, 30]].forEach(([x, y]) => { wrap(x, y, 20, 10); wrap(x, y + 10, 10, 20); });
+  if (p === 'stretcher') { wrap(0, 0, 40, 20); wrap(-20, 20, 40, 20); wrap(20, 20, 40, 20); }
+  if (p === 'basket') [[0, 0, 20, 10], [0, 10, 20, 10], [20, 0, 10, 20], [30, 0, 10, 20], [0, 20, 10, 20], [10, 20, 10, 20], [20, 20, 20, 10], [20, 30, 20, 10]].forEach(b => wrap(...b));
+  return r;
+}
+function tileSVG(p, c) {
+  const [a, b, j] = COLS[c];
+  if (p === 'concrete') return `<rect width="40" height="40" fill="${a}"/>` + [4, 11, 19, 26, 33].map((y, i) => `<line x1="0" y1="${y}" x2="40" y2="${y + (i % 2)}" stroke="${b}" stroke-width="1.2" opacity=".7"/>`).join('');
+  let s = 0; const rnd = () => (s = (s * 9301 + 49297) % 233280) / 233280;
+  return `<rect width="40" height="40" fill="${j}"/>` + bricks(p).map(([x, y, w, h]) => `<rect x="${x + 1}" y="${y + 1}" width="${w - 2}" height="${h - 2}" rx="1" fill="${rnd() > .5 ? a : b}"/>`).join('');
+}
+const swatch = (p, c) => `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='40' height='40'>${tileSVG(p, c).replace(/"/g, "'")}</svg>`)}")`;
+function renderOpts() {
+  $('patOpts').innerHTML = Object.entries(PATS).map(([k, l]) => `<button type="button" class="opt${k === pat ? ' on' : ''}" data-pat="${k}"><span class="sw" style="background-image:${swatch(k, col)}"></span>${l}</button>`).join('');
+  $('colOpts').innerHTML = Object.keys(COLS).map(c => `<button type="button" class="opt col${c === col ? ' on' : ''}" data-col="${c}"><span class="sw" style="background:${COLS[c][0]}"></span>${c}</button>`).join('');
+}
+function lay(animate) {
+  $('paveTile').innerHTML = tileSVG(pat, col);
+  $('paveChip').innerHTML = `${PATS[pat]} · <b>${col}</b>`;
+  renderOpts();
+  const r = $('layRect');
+  if (animate && window.gsap && !reduced) gsap.fromTo(r, { attr: { y: 520, height: 0 } }, { attr: { y: 338, height: 182 }, duration: 1.1, ease: 'power2.inOut' });
+  else { r.setAttribute('y', 338); r.setAttribute('height', 182); }
+}
+document.addEventListener('click', e => {
+  const p = e.target.closest('[data-pat]'), c = e.target.closest('[data-col]');
+  if (p) { pat = p.dataset.pat; lay(true); } if (c) { col = c.dataset.col; lay(true); }
+});
+lay(false);
+$('paveQuote').addEventListener('click', () => {
+  const r = document.querySelector('input[name="type"][value="Driveway or paving"]'); if (r) { r.checked = true; fillSizes(); }
+  $('msg').value = `Driveway design: ${PATS[pat]}, ${col} (picked on your website)`;
+  setTimeout(live, 0);
+});
+
+// ===== watch it go up =====
+const trussPaths = [...document.querySelectorAll('#truss path')];
+trussPaths.forEach(p => { const L = p.getTotalLength(); p.style.strokeDasharray = L; p.style.strokeDashoffset = L; p.dataset.l = L; });
+const STAGE_NAMES = [[0, 'Site visit'], [.15, 'Foundations'], [.38, 'Brickwork'], [.66, 'Roof'], [.9, 'Handover']];
+function buildAt(p) {
+  $('pct').textContent = Math.round(p * 100);
+  $('pegs').style.opacity = 1 - clamp((p - .12) / .1);
+  $('slab').style.transform = `scaleX(${clamp((p - .1) / .14)})`;
+  const w = clamp((p - .3) / .3); $('wallRect').setAttribute('y', 380 - 162 * w); $('wallRect').setAttribute('height', 162 * w);
+  const t = clamp((p - .6) / .12); trussPaths.forEach(el => el.style.strokeDashoffset = el.dataset.l * (1 - t));
+  $('tileRect').setAttribute('width', 700 * clamp((p - .72) / .15));
+  $('finish').style.opacity = clamp((p - .88) / .08);
+  const ly = 50 + Math.abs(Math.sin(p * Math.PI * 4)) * 220; $('cable').setAttribute('y2', ly); $('load').setAttribute('y', ly);
+  $('crane').style.opacity = 1 - clamp((p - .9) / .08);
+  let name = STAGE_NAMES[0][1]; STAGE_NAMES.forEach(([a, n]) => { if (p >= a) name = n; }); $('stageName').textContent = name;
+  document.querySelectorAll('.stage').forEach(s => s.classList.toggle('on', p >= +s.dataset.at - .01));
+}
+if (window.gsap && window.ScrollTrigger && !reduced) {
+  gsap.registerPlugin(ScrollTrigger);
+  if (lenis) lenis.on('scroll', ScrollTrigger.update);
+  ScrollTrigger.create({ trigger: '#build', start: 'top top', end: '+=220%', pin: '#buildIn', scrub: .4, onUpdate: s => buildAt(s.progress) });
+  ScrollTrigger.addEventListener('refresh', () => window.AOS && AOS.refresh());
+  ScrollTrigger.refresh();
+  buildAt(0);
+} else buildAt(1);
 </script>
 </body>
 </html>
