@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Plumb Eezi Plumbers | Plumbing, Pools & Ponds in Johannesburg since 2003</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=Manrope:wght@400;500;600;700;800&display=swap');
+:root{
+  --deep:#041B2D; --deep2:#062438; --ocean:#0A3352; --aqua:#38BDF8; --aqua-rgb:56,189,248; --aqua2:#7DD3FC;
+  --mist:#EAF6FD; --sand:#F6F1E7; --ink:#0B2233; --muted:#587080; --line:#D6E6F0; --red:#F2545B; --red-rgb:242,84,91;
+  --serif:'Fraunces', Georgia, serif; --sans:'Manrope', system-ui, sans-serif; --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:clip}
+body{font-family:var(--sans);font-size:17px;line-height:1.65;color:var(--ink);background:#fff}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+button{font:inherit;color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.02;letter-spacing:-.02em}
+em{font-style:italic}
+.kicker{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--aqua);margin-bottom:18px}
+.kicker i{font-size:13px}
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:10px;font:800 14px/1 var(--sans);letter-spacing:.06em;padding:17px 28px;border-radius:100px;background:var(--aqua);color:#02263A;border:0;cursor:pointer;isolation:isolate;transition:transform .3s var(--ease)}
+.btn::before{content:'';position:absolute;left:var(--x,50%);top:var(--y,50%);width:0;height:0;border-radius:50%;background:#fff;transform:translate(-50%,-50%);transition:width .5s var(--ease),height .5s var(--ease);z-index:-1}
+.btn:hover::before{width:300%;height:300%}
+.btn.line{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.45)}
+.btn.line:hover{color:var(--deep)}
+.btn.red{background:var(--red);color:#fff}
+.btn.red:hover{color:var(--red)}
+.btn.dark{background:var(--deep);color:#fff}
+.btn.dark::before{background:var(--aqua)}
+.btn.dark:hover{color:var(--deep)}
+
+/* water-drop scroll meter */
+.drop-meter{position:fixed;left:22px;bottom:22px;z-index:45;width:34px;height:44px}
+.drop-meter svg{width:100%;height:100%}
+.drop-meter .fill{transform-origin:bottom;transform:scaleY(0)}
+
+.sample{background:#fff;color:#111;font-size:13.5px;padding:9px 0;position:relative;z-index:60}
+.sample .wrap{display:flex;justify-content:space-between;align-items:center;gap:8px 16px;flex-wrap:wrap}
+.sample a{font-weight:800;background:#111;color:#fff;padding:6px 14px;border-radius:100px;white-space:nowrap}
+header.nav{position:fixed;left:0;right:0;top:var(--bar,40px);z-index:50;transition:all .45s var(--ease)}
+header.nav.solid{top:0;background:rgba(4,27,45,.86);backdrop-filter:blur(16px) saturate(140%);box-shadow:0 10px 30px rgba(0,0,0,.25)}
+header.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:78px;transition:height .45s var(--ease)}
+header.nav.solid .wrap{height:64px}
+.brand{display:flex;align-items:center;gap:12px;color:#fff}
+.brand .logo{width:40px;height:40px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 18%,#CFE8F6 19% 100%);display:grid;place-items:center}
+.brand .logo i{color:#1C7DC0;font-size:18px}
+.brand b{display:block;font-family:var(--serif);font-size:21px;line-height:1}
+.brand small{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+.links{display:flex;gap:28px;align-items:center}
+.links a.l{color:rgba(255,255,255,.78);font-size:14px;font-weight:700}
+.links a.l:hover{color:#fff}
+.links .btn{padding:12px 20px;font-size:13px}
+.links .sos{background:rgba(var(--red-rgb),.15);color:#FFB3B6;box-shadow:inset 0 0 0 1.5px rgba(var(--red-rgb),.6)}
+.links .sos::before{background:var(--red)}
+.links .sos:hover{color:#fff}
+
+/* hero */
+#hero{position:relative;min-height:100vh;min-height:100svh;overflow:hidden;color:#fff;background:var(--deep);display:flex;align-items:center}
+.hero-bg{position:absolute;inset:-4%;background:url('https://images.unsplash.com/photo-1528481711262-175bb7079126?w=2000&q=85') center/cover;will-change:transform}
+.hero-bg.wavy{filter:url(#water)}
+#hero::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 75% 40%,rgba(4,27,45,.15),rgba(4,27,45,.85) 70%),linear-gradient(90deg,rgba(4,27,45,.92),rgba(4,27,45,.35));z-index:1}
+#ripples{position:absolute;inset:0;z-index:2;pointer-events:none}
+.hero-in{position:relative;z-index:3;padding:150px 20px 110px;max-width:1180px;margin:0 auto;width:100%;display:grid;grid-template-columns:1.3fr .7fr;gap:40px;align-items:end}
+.since{display:inline-flex;align-items:center;gap:12px;padding:8px 16px 8px 8px;border-radius:100px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(8px);font-size:13px;font-weight:700;margin-bottom:26px}
+.since b{background:var(--aqua);color:#02263A;border-radius:100px;padding:5px 11px;font-size:12px;letter-spacing:.08em}
+.hero-h{font-size:clamp(50px,7.6vw,104px);margin-bottom:24px;font-weight:600}
+.hero-h .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em}
+.hero-h .w span{display:inline-block}
+.hero-h em{color:var(--aqua2);font-weight:500}
+.hero-sub{font-size:19px;color:rgba(255,255,255,.8);max-width:560px;margin-bottom:34px}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap}
+.hero-card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(18px);border-radius:22px;padding:24px;animation:bob 7s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.hero-card .n{font-family:var(--serif);font-size:64px;line-height:1;color:var(--aqua2)}
+.hero-card .t{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.65);margin:6px 0 16px}
+.hero-card .row{display:flex;gap:8px;flex-wrap:wrap}
+.hero-card .row span{font-size:12.5px;font-weight:700;padding:6px 12px;border-radius:100px;background:rgba(255,255,255,.1)}
+.cue{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);z-index:3;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.55);display:flex;flex-direction:column;align-items:center;gap:8px}
+.cue i{animation:drip 1.8s infinite;color:var(--aqua)}
+@keyframes drip{0%{transform:translateY(-4px);opacity:0}40%{opacity:1}100%{transform:translateY(10px);opacity:0}}
+
+/* story scrubber */
+.story{position:relative;background:var(--deep);color:#fff;overflow:hidden}
+.story-in{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:40px;padding:90px 20px;max-width:1180px;margin:0 auto}
+.year{font-family:var(--serif);font-size:clamp(110px,19vw,250px);line-height:.85;font-weight:600;background:linear-gradient(180deg,#fff 20%,var(--aqua) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums}
+.year-sub{font-size:14px;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.55);margin-top:12px}
+.track{height:3px;background:rgba(255,255,255,.12);border-radius:3px;margin-top:28px;max-width:420px;overflow:hidden}
+.track i{display:block;height:100%;background:linear-gradient(90deg,var(--aqua),var(--aqua2));transform-origin:left;transform:scaleX(0)}
+.miles{display:grid;gap:16px}
+.mile{display:flex;gap:18px;align-items:flex-start;padding:20px 22px;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);opacity:.28;transform:translateX(30px);transition:opacity .6s var(--ease),transform .6s var(--ease),background .6s,border-color .6s}
+.mile.on{opacity:1;transform:none;background:rgba(var(--aqua-rgb),.1);border-color:rgba(var(--aqua-rgb),.35)}
+.mile .ic{flex:none;width:46px;height:46px;border-radius:14px;background:rgba(255,255,255,.08);display:grid;place-items:center;color:var(--aqua);font-size:18px}
+.mile h3{font-size:24px;margin-bottom:4px}
+.mile p{font-size:15px;color:rgba(255,255,255,.68)}
+
+/* services tabs */
+.services{padding:120px 0;background:var(--mist)}
+.s-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:40px}
+.s-head h2{font-size:clamp(42px,5.6vw,72px);color:var(--deep);max-width:640px}
+.s-head h2 em{color:#1C7DC0}
+.tabs{display:inline-flex;background:#fff;border-radius:100px;padding:6px;gap:4px;box-shadow:0 10px 30px rgba(4,27,45,.08);position:relative}
+.tabs button{position:relative;z-index:1;border:0;background:none;padding:12px 22px;border-radius:100px;font-weight:800;font-size:14px;cursor:pointer;color:var(--muted);transition:color .3s}
+.tabs button.on{color:#fff}
+.tabs .pill{position:absolute;top:6px;bottom:6px;left:0;border-radius:100px;background:var(--deep);transition:all .5s var(--ease)}
+.panel{display:grid;grid-template-columns:1.1fr .9fr;gap:0;background:#fff;border-radius:28px;overflow:hidden;box-shadow:0 40px 80px rgba(4,27,45,.1);min-height:520px}
+.p-img{position:relative;overflow:hidden;background:var(--ocean)}
+.p-img .im{position:absolute;inset:0;background-size:cover;background-position:center;clip-path:inset(0 0 0 100%);transition:clip-path 1s var(--ease)}
+.p-img .im.on{clip-path:inset(0 0 0 0)}
+.p-img .badge{position:absolute;left:22px;bottom:22px;z-index:2;background:rgba(4,27,45,.72);backdrop-filter:blur(8px);color:#fff;border-radius:14px;padding:12px 16px;font-size:13px;font-weight:700}
+.p-img .badge b{display:block;font-family:var(--serif);font-size:24px;color:var(--aqua2)}
+.p-body{padding:46px 44px;display:flex;flex-direction:column}
+.p-body h3{font-size:42px;color:var(--deep);margin-bottom:10px}
+.p-body>p{color:var(--muted);margin-bottom:22px}
+.p-list{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:12px 18px;margin-bottom:30px}
+.p-list li{display:flex;gap:10px;align-items:center;font-weight:700;font-size:15px}
+.p-list li i{width:30px;height:30px;flex:none;border-radius:9px;background:var(--mist);color:#1C7DC0;display:grid;place-items:center;font-size:13px}
+.p-body .btn{margin-top:auto;align-self:flex-start}
+.fade-swap{animation:swap .6s var(--ease)}
+@keyframes swap{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+/* royal spotlight */
+.royal{position:relative;min-height:92vh;display:flex;align-items:center;overflow:hidden;color:#fff;background:var(--deep)}
+.royal .bg{position:absolute;inset:-12% 0;background:url('https://images.unsplash.com/photo-1761024300150-bb26bc1bb4a1?w=2000&q=85') center/cover;will-change:transform}
+.royal::after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,rgba(4,27,45,.95),rgba(4,27,45,.35) 60%,rgba(4,27,45,.6))}
+.royal .in{position:relative;z-index:2;max-width:980px;margin:0 auto;padding:120px 20px;text-align:center}
+.royal .crown{width:64px;height:64px;border-radius:50%;margin:0 auto 22px;display:grid;place-items:center;background:rgba(255,215,120,.14);border:1px solid rgba(255,215,120,.5);color:#FFD778;font-size:24px}
+.royal h2{font-size:clamp(40px,6.4vw,86px);font-weight:500}
+.royal h2 .ln{display:block;overflow:hidden}
+.royal h2 .ln span{display:inline-block}
+.royal h2 em{color:#FFD778}
+.royal p{max-width:620px;margin:24px auto 0;color:rgba(255,255,255,.75);font-size:18px}
+.royal .note{font-size:12px;color:rgba(255,255,255,.4);margin-top:30px}
+
+/* who we work for */
+.who{padding:120px 0;background:#fff}
+.who-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
+.w-card{position:relative;height:440px;border-radius:24px;overflow:hidden;color:#fff;background:var(--ocean)}
+.w-card .im{position:absolute;inset:0;background-size:cover;background-position:center;transition:transform 1.1s var(--ease)}
+.w-card:hover .im{transform:scale(1.08)}
+.w-card::after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,rgba(4,27,45,.95),rgba(4,27,45,.1) 60%)}
+.w-card .c{position:absolute;left:0;right:0;bottom:0;padding:28px;z-index:2}
+.w-card .c i{font-size:22px;color:var(--aqua);margin-bottom:12px;display:block}
+.w-card h3{font-size:32px;margin-bottom:8px}
+.w-card p{font-size:15px;color:rgba(255,255,255,.75);max-height:0;opacity:0;overflow:hidden;transition:max-height .6s var(--ease),opacity .5s}
+.w-card:hover p,.w-card:focus-within p{max-height:120px;opacity:1}
+.who h2{font-size:clamp(42px,5.6vw,72px);color:var(--deep);max-width:760px}
+.who h2 em{color:#1C7DC0}
+.pm{margin-top:20px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;background:var(--deep);color:#fff;border-radius:22px;padding:26px 30px}
+.pm b{font-family:var(--serif);font-size:26px;font-weight:600}
+.pm p{color:rgba(255,255,255,.7);font-size:15px}
+
+/* quote */
+.quote{padding:120px 0;background:var(--sand);transition:background .6s}
+body.sos .quote{background:#FBEDEC}
+.q-head{text-align:center;max-width:700px;margin:0 auto 34px}
+.q-head .kicker{justify-content:center;color:#1C7DC0}
+.q-head h2{font-size:clamp(42px,5.6vw,72px);color:var(--deep);margin-bottom:12px}
+.q-head p{color:var(--muted)}
+.mode{display:flex;justify-content:center;margin-bottom:38px}
+.switch{position:relative;display:inline-grid;grid-template-columns:1fr 1fr;background:#fff;border-radius:100px;padding:6px;box-shadow:0 12px 30px rgba(4,27,45,.1)}
+.switch button{position:relative;z-index:1;border:0;background:none;padding:14px 26px;border-radius:100px;font-weight:800;font-size:15px;cursor:pointer;display:flex;align-items:center;gap:9px;justify-content:center;transition:color .3s}
+.switch .knob{position:absolute;top:6px;bottom:6px;left:6px;width:calc(50% - 6px);border-radius:100px;background:var(--deep);transition:transform .55s var(--ease),background .55s}
+.switch button.on{color:#fff}
+body.sos .switch .knob{transform:translateX(100%);background:var(--red)}
+.q-row{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:start}
+.card{background:#fff;border-radius:24px;padding:34px;box-shadow:0 30px 70px rgba(4,27,45,.1)}
+.card h3{font-size:32px;color:var(--deep);margin-bottom:4px}
+.card .sub{font-size:14.5px;color:var(--muted);margin-bottom:20px}
+.types{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:18px}
+.types label,.chips label{position:relative;cursor:pointer}
+.types input,.chips input{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none}
+.types span{display:flex;flex-direction:column;align-items:center;gap:7px;text-align:center;font-size:12.5px;font-weight:700;padding:14px 6px;border:1.5px solid var(--line);border-radius:14px;line-height:1.25;transition:.25s var(--ease)}
+.types span i{font-size:19px;color:var(--muted);transition:.25s}
+.types label:hover span{border-color:rgba(var(--aqua-rgb),.7);transform:translateY(-2px)}
+.types input:checked+span{border-color:#1C7DC0;background:var(--mist);box-shadow:0 10px 22px rgba(28,125,192,.16)}
+.types input:checked+span i{color:#1C7DC0;transform:scale(1.15)}
+.types input:focus-visible+span,.chips input:focus-visible+span{outline:2px solid var(--deep)}
+.dyn{overflow:hidden;max-height:0;opacity:0;transition:max-height .7s var(--ease),opacity .4s,margin .4s}
+.dyn.show{max-height:700px;opacity:1;margin-bottom:16px}
+.dyn-in{background:var(--mist);border-radius:14px;padding:16px}
+.dyn .dt{font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#1C7DC0;margin-bottom:10px}
+.field{margin-bottom:14px}
+.field:last-child{margin-bottom:0}
+.field>label{display:block;font-size:13px;font-weight:700;margin-bottom:6px}
+.field input,.field select,.field textarea{width:100%;font:inherit;font-size:15px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);transition:.2s}
+.field input:focus,.field select:focus,.field textarea:focus{outline:0;border-color:#1C7DC0;box-shadow:0 0 0 4px rgba(28,125,192,.14)}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chips span{display:inline-block;font-size:13px;font-weight:700;padding:8px 14px;border:1.5px solid var(--line);border-radius:100px;background:#fff;transition:.2s}
+.chips label:hover span{border-color:#1C7DC0}
+.chips input:checked+span{background:var(--deep);color:#fff;border-color:var(--deep)}
+.sos-card .chips input:checked+span{background:var(--red);border-color:var(--red)}
+.err{display:none;color:#c0392b;font-size:13px;margin-bottom:10px}
+.card .btn{width:100%;justify-content:center}
+.sos-card{display:none;border:2px solid rgba(var(--red-rgb),.4)}
+body.sos .sos-card{display:block;animation:swap .5s var(--ease)}
+body.sos .plan-card{display:none}
+.sos-tag{display:inline-flex;align-items:center;gap:8px;background:rgba(var(--red-rgb),.12);color:var(--red);font-weight:800;font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:7px 12px;border-radius:100px;margin-bottom:14px}
+.sos-tag i{animation:blinkr 1s infinite}
+@keyframes blinkr{50%{opacity:.3}}
+.tips{list-style:none;display:grid;gap:8px;background:#FFF6F5;border-radius:14px;padding:14px 16px;margin:4px 0 18px;font-size:14px}
+.tips li{display:flex;gap:10px}
+.tips i{color:var(--red);margin-top:4px}
+.sent{display:none;text-align:center}
+.sent.show{display:block}
+.sent .ok{width:74px;height:74px;border-radius:50%;background:var(--mist);color:#1C7DC0;display:grid;place-items:center;font-size:30px;margin:0 auto 10px}
+.sent p{color:var(--muted);margin:8px 0 18px}
+.sent .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.sent .row .btn{width:auto}
+
+/* phone */
+.phone-wrap{position:sticky;top:90px}
+.phone{width:330px;max-width:100%;margin:0 auto;border-radius:42px;background:#0b0f14;padding:12px;box-shadow:0 40px 90px rgba(4,27,45,.3),inset 0 0 0 2px #2a3340}
+.screen{border-radius:31px;overflow:hidden;background:#E9E2D9}
+.wa-head{background:#075E54;color:#fff;display:flex;align-items:center;gap:10px;padding:30px 14px 12px;transition:background .5s}
+body.sos .wa-head{background:#8E2430}
+.wa-head .av{width:34px;height:34px;border-radius:50%;background:#CFE8F6;display:grid;place-items:center;color:#1C7DC0}
+.wa-head b{display:block;font-size:14px}.wa-head small{font-size:11.5px;opacity:.8}
+.wa-body{height:440px;padding:14px 10px;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;overflow:hidden;background-image:radial-gradient(#d8cfc3 1px,transparent 1px);background-size:18px 18px}
+.wa-in{align-self:flex-start;max-width:82%;background:#fff;border-radius:10px 10px 10px 2px;padding:8px 11px;font-size:12.8px;box-shadow:0 1px 1px rgba(0,0,0,.1)}
+.wa-msg{align-self:flex-end;max-width:90%;background:#DCF8C6;border-radius:10px 10px 2px 10px;padding:9px 11px 18px;font-size:12.8px;line-height:1.45;white-space:pre-wrap;position:relative;box-shadow:0 1px 1px rgba(0,0,0,.1)}
+.wa-msg .t{position:absolute;right:9px;bottom:4px;font-size:10px;color:#667}
+.wa-msg.empty{color:#7a8a7a;font-style:italic}
+.wa-msg .hl{background:rgba(var(--aqua-rgb),.35);border-radius:3px;animation:hl 1.2s ease-out forwards}
+@keyframes hl{to{background:transparent}}
+.wa-foot{background:#F0F0F0;padding:10px;display:flex;gap:8px;align-items:center}
+.wa-foot .in{flex:1;background:#fff;border-radius:20px;padding:9px 14px;font-size:12.5px;color:#999}
+.wa-foot .send{width:38px;height:38px;border-radius:50%;background:#25D366;color:#fff;display:grid;place-items:center}
+.phone-cap{text-align:center;font-size:13px;color:var(--muted);margin-top:16px}
+
+/* cta + footer */
+.cta{position:relative;padding:130px 0;text-align:center;color:#fff;background:linear-gradient(135deg,var(--deep),var(--ocean));overflow:hidden}
+.cta canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.55}
+.cta .in{position:relative}
+.cta h2{font-size:clamp(44px,6.4vw,84px);max-width:860px;margin:0 auto 18px}
+.cta h2 em{color:var(--aqua2)}
+.cta p{color:rgba(255,255,255,.72);font-size:19px;margin-bottom:34px}
+.cta .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+footer{background:#03141F;color:rgba(255,255,255,.6);padding:56px 0 26px;font-size:14px}
+.f-row{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;margin-bottom:30px}
+.f-row h4{color:var(--aqua);font-size:12px;letter-spacing:.18em;text-transform:uppercase;margin-bottom:12px}
+.f-row a,.f-row p{display:block;margin-bottom:7px}
+.f-row a:hover{color:#fff}
+.f-bottom{border-top:1px solid rgba(255,255,255,.08);padding-top:20px;font-size:12.5px;color:rgba(255,255,255,.38)}
+.fab{position:fixed;right:22px;bottom:22px;width:60px;height:60px;border-radius:50%;background:#25D366;display:grid;place-items:center;color:#fff;font-size:28px;box-shadow:0 10px 26px rgba(37,211,102,.45);z-index:40;animation:pulse 2.6s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(37,211,102,.5)}50%{box-shadow:0 0 0 14px rgba(37,211,102,0)}}
+
+.reveal{opacity:0;transform:translateY(40px)}
+.static .reveal{opacity:1;transform:none}
+.static .mile{opacity:1;transform:none}
+
+@media (max-width:1000px){
+  .hero-in{grid-template-columns:1fr}
+  .hero-card{max-width:360px}
+  .story-in{grid-template-columns:1fr;min-height:auto;padding:100px 20px}
+  .panel{grid-template-columns:1fr}
+  .p-img{height:320px}
+  .who-grid{grid-template-columns:1fr}
+  .w-card{height:300px}
+  .w-card p{max-height:120px;opacity:1}
+  .q-row{grid-template-columns:1fr}
+  .phone-wrap{position:static}
+}
+@media (max-width:640px){
+  .links a.l,.links .sos{display:none}
+  .hero-in{padding:130px 20px 100px}
+  .hero-card{display:none}
+  .p-body{padding:28px 22px}.p-body h3{font-size:34px}
+  .p-list{grid-template-columns:1fr}
+  .tabs button{padding:11px 14px;font-size:13px}
+  .types{grid-template-columns:1fr 1fr}
+  .f2{grid-template-columns:1fr}
+  .card{padding:22px}
+  .switch button{padding:12px 16px;font-size:14px}
+  .drop-meter{display:none}
+  .brand small{display:none}
+  .brand b{font-size:19px}
+  .story-in{padding:84px 20px 30px;gap:22px}
+  .year{font-size:96px}
+  .track{margin-top:16px}
+  .miles{gap:10px}
+  .mile{padding:13px 16px;gap:12px;border-radius:14px}
+  .mile .ic{width:36px;height:36px;font-size:15px;border-radius:10px}
+  .mile h3{font-size:19px;margin:0}
+  .mile p{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="water"><feTurbulence type="fractalNoise" baseFrequency="0.006 0.018" numOctaves="2" seed="4" result="n"><animate attributeName="baseFrequency" dur="16s" values="0.006 0.018;0.009 0.026;0.006 0.018" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n" scale="22" xChannelSelector="R" yChannelSelector="G"/></filter>
+</svg>
+
+<div class="drop-meter" aria-hidden="true"><svg viewBox="0 0 34 44"><defs><clipPath id="dc"><path d="M17 1C23 10 33 19 33 28a16 16 0 0 1-32 0C1 19 11 10 17 1z"/></clipPath></defs><path d="M17 1C23 10 33 19 33 28a16 16 0 0 1-32 0C1 19 11 10 17 1z" fill="rgba(4,27,45,.55)" stroke="#38BDF8" stroke-width="1.5"/><g clip-path="url(#dc)"><rect class="fill" id="dropFill" x="0" y="0" width="34" height="44" fill="#38BDF8"/></g></svg></div>
+
+<div class="sample" id="sampleBar"><div class="wrap">
+  <span><b>Free sample by ISO Ltd</b> for Plumb Eezi Plumbers · stand-in photos, details to confirm with Glen</span>
+  <a href="system.html">See the owner side →</a>
+</div></div>
+
+<header class="nav" id="nav"><div class="wrap">
+  <a class="brand" href="#hero"><span class="logo"><i class="fa-solid fa-droplet"></i></span><span><b>Plumb Eezi</b><small>Plumbing · Pools · Ponds</small></span></a>
+  <nav class="links">
+    <a class="l" href="#story">Our story</a><a class="l" href="#services">Services</a><a class="l" href="#who">Who we work for</a>
+    <a class="btn sos" href="#quote" data-mode="sos"><i class="fa-solid fa-triangle-exclamation"></i> Emergency</a>
+    <a class="btn" href="#quote" data-mode="plan">Get a quote</a>
+  </nav>
+</div></header>
+
+<section id="hero">
+  <div class="hero-bg" id="heroBg"></div>
+  <canvas id="ripples"></canvas>
+  <div class="hero-in">
+    <div>
+      <div class="since h-in"><b>SINCE 2003</b> Johannesburg's plumbing, pools &amp; ponds specialist</div>
+      <h1 class="hero-h"><span class="w"><span>Nearly</span></span> <span class="w"><span>30</span></span> <span class="w"><span>years.</span></span><br><span class="w"><span><em>No job</em></span></span> <span class="w"><span><em>too</em></span></span> <span class="w"><span><em>big</em></span></span> <span class="w"><span><em>or small.</em></span></span></h1>
+      <p class="hero-sub h-in">Glen Wellmann has been plumbing Johannesburg homes, rental properties and industrial estates since 2003. From changing a garden tap to building a water feature for a king.</p>
+      <div class="hero-ctas h-in">
+        <a class="btn" href="#quote" data-mode="plan">Get a quote <i class="fa-solid fa-arrow-right"></i></a>
+        <a class="btn line" href="#quote" data-mode="sos"><i class="fa-solid fa-triangle-exclamation"></i> I have an emergency</a>
+      </div>
+    </div>
+    <aside class="hero-card h-in">
+      <div class="n"><span class="count" data-to="30">0</span><span style="font-size:.5em">yrs</span></div>
+      <div class="t">On the tools, nearly</div>
+      <div class="row"><span>Homes</span><span>Rental companies</span><span>Industrial estates</span></div>
+    </aside>
+  </div>
+  <div class="cue"><i class="fa-solid fa-droplet"></i>Scroll</div>
+</section>
+
+<section class="story" id="story">
+  <div class="story-in" id="storyIn">
+    <div>
+      <div class="kicker"><i class="fa-solid fa-clock-rotate-left"></i> The Plumb Eezi story</div>
+      <div class="year" id="year">2003</div>
+      <div class="year-sub" id="yearSub">Plumb Eezi starts in Johannesburg</div>
+      <div class="track"><i id="trackFill"></i></div>
+    </div>
+    <div class="miles" id="miles">
+      <div class="mile" data-at="0"><span class="ic"><i class="fa-solid fa-flag"></i></span><div><h3>2003: Plumb Eezi begins</h3><p>Glen, a qualified plumber, starts Plumb Eezi Plumbers in Johannesburg.</p></div></div>
+      <div class="mile" data-at=".3"><span class="ic"><i class="fa-solid fa-house-chimney"></i></span><div><h3>Homes across Joburg</h3><p>Suburban homes, from new-build installations to the leak at 7pm.</p></div></div>
+      <div class="mile" data-at=".55"><span class="ic"><i class="fa-solid fa-building"></i></span><div><h3>The preferred supplier</h3><p>Large property and rental companies and industrial estates come to rely on Plumb Eezi.</p></div></div>
+      <div class="mile" data-at=".8"><span class="ic"><i class="fa-solid fa-crown"></i></span><div><h3>A water feature for a king</h3><p>Plumb Eezi builds a water feature for the King of Eswatini.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="services"><div class="wrap">
+  <div class="s-head reveal">
+    <div><div class="kicker" style="color:#1C7DC0"><i class="fa-solid fa-droplet"></i> What we do</div><h2>Plumbing, pools <em>&amp; ponds.</em></h2></div>
+    <div class="tabs" id="tabs" role="tablist"><span class="pill" id="tabPill"></span>
+      <button role="tab" class="on" data-t="plumbing">Plumbing</button><button role="tab" data-t="pools">Pools</button><button role="tab" data-t="ponds">Ponds &amp; features</button>
+    </div>
+  </div>
+  <div class="panel reveal">
+    <div class="p-img" id="pImg"><div class="badge" id="pBadge"></div></div>
+    <div class="p-body" id="pBody"></div>
+  </div>
+</div></section>
+
+<section class="royal" id="royal">
+  <div class="bg" id="royalBg"></div>
+  <div class="in">
+    <div class="crown"><i class="fa-solid fa-crown"></i></div>
+    <div class="kicker" style="justify-content:center;color:#FFD778">Featured project</div>
+    <h2><span class="ln"><span>From a garden tap</span></span><span class="ln"><span>to a water feature</span></span><span class="ln"><span>for the <em>King of Eswatini.</em></span></span></h2>
+    <p>The same care goes into every job, whether it's a dripping tap in Randburg or a royal commission across the border.</p>
+    <p class="note">Stand-in photo. We'd use Glen's own photos of the project.</p>
+  </div>
+</section>
+
+<section class="who" id="who"><div class="wrap">
+  <div class="reveal">
+    <div class="kicker" style="color:#1C7DC0"><i class="fa-solid fa-handshake"></i> Who we work for</div>
+    <h2>Trusted by homeowners, landlords <em>and industry.</em></h2>
+  </div>
+  <div class="who-grid">
+    <div class="w-card reveal" tabindex="0"><span class="im" style="background-image:url('https://images.unsplash.com/photo-1787237876710-286560d4ff2f?w=1000&q=85')"></span><div class="c"><i class="fa-solid fa-house"></i><h3>Homeowners</h3><p>Geysers, leaks, new bathrooms, pools and ponds. One plumber who knows your house.</p></div></div>
+    <div class="w-card reveal" tabindex="0"><span class="im" style="background-image:url('https://images.unsplash.com/photo-1784853879843-f3c5aacf2569?w=1000&q=85')"></span><div class="c"><i class="fa-solid fa-building"></i><h3>Property &amp; rental companies</h3><p>Every unit on one WhatsApp thread. Tenants report it, we fix it, you get the invoice and photos.</p></div></div>
+    <div class="w-card reveal" tabindex="0"><span class="im" style="background-image:url('https://images.unsplash.com/photo-1758304481561-f64520c76cd7?w=1000&q=85')"></span><div class="c"><i class="fa-solid fa-industry"></i><h3>Industrial estates</h3><p>Planned maintenance and fast response, so a burst pipe never stops a shift.</p></div></div>
+  </div>
+  <div class="pm reveal"><div><b>Managing rentals?</b><p>One plumber, one WhatsApp, every unit. Ask about a monthly maintenance plan.</p></div><a class="btn" href="#quote" data-pick="property">Ask about a plan <i class="fa-solid fa-arrow-right"></i></a></div>
+</div></section>
+
+<section class="quote" id="quote"><div class="wrap">
+  <div class="q-head reveal">
+    <div class="kicker"><i class="fa-brands fa-whatsapp"></i> Get in touch</div>
+    <h2>What do you need?</h2>
+    <p>Planning a job, or is water pouring through the ceiling right now? Pick one and your message writes itself on the phone.</p>
+  </div>
+  <div class="mode"><div class="switch" role="tablist"><span class="knob"></span>
+    <button class="on" data-mode="plan" role="tab"><i class="fa-solid fa-clipboard-list"></i> Plan a job</button>
+    <button data-mode="sos" role="tab"><i class="fa-solid fa-triangle-exclamation"></i> Emergency</button>
+  </div></div>
+  <div class="q-row">
+    <div>
+      <form class="card plan-card reveal" id="planForm" novalidate>
+        <div class="fbody">
+          <h3>Plan a job</h3><p class="sub">Pick the job. We ask only what Glen needs to quote it.</p>
+          <div class="types" id="types"></div>
+          <div class="dyn" id="dyn"><div class="dyn-in" id="dynIn"></div></div>
+          <div class="f2">
+            <div class="field"><label for="name">Your name *</label><input id="name" autocomplete="name" placeholder="e.g. Naledi"></div>
+            <div class="field"><label for="phone">Phone *</label><input id="phone" type="tel" autocomplete="tel" placeholder="e.g. 082 123 4567"></div>
+          </div>
+          <div class="field"><label for="loc">Suburb *</label><input id="loc" placeholder="e.g. Randburg"></div>
+          <div class="field"><label>When?</label><div class="chips">
+            <label><input type="radio" name="when" value="This week"><span>This week</span></label>
+            <label><input type="radio" name="when" value="This month"><span>This month</span></label>
+            <label><input type="radio" name="when" value="Just getting prices"><span>Just getting prices</span></label>
+          </div></div>
+          <p class="err">Please pick a job and fill in your name, phone and suburb.</p>
+          <button class="btn" type="submit">Send to Glen on WhatsApp <i class="fa-brands fa-whatsapp"></i></button>
+        </div>
+        <div class="sent"><div class="ok"><i class="fa-solid fa-check"></i></div><h3>Ready to send</h3><p>Open WhatsApp, press send, then add a photo or two.</p><div class="row"><a class="btn wa" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> Open WhatsApp</a><button class="btn dark edit" type="button">Edit</button></div></div>
+      </form>
+
+      <form class="card sos-card" id="sosForm" novalidate>
+        <div class="fbody">
+          <span class="sos-tag"><i class="fa-solid fa-circle"></i> Emergency</span>
+          <h3>Let's get Glen to you</h3><p class="sub">Three quick answers. It goes straight to Glen's WhatsApp, marked urgent.</p>
+          <ul class="tips">
+            <li><i class="fa-solid fa-faucet"></i>Close the water at the mains if you can</li>
+            <li><i class="fa-solid fa-bolt"></i>Burst geyser? Switch it off at the DB board</li>
+            <li><i class="fa-solid fa-camera"></i>Snap a photo to send with your message</li>
+          </ul>
+          <div class="field"><label>What's happening?</label><div class="chips" id="sosChips">
+            <label><input type="radio" name="sos" value="Burst pipe"><span>Burst pipe</span></label>
+            <label><input type="radio" name="sos" value="Leaking or burst geyser"><span>Geyser</span></label>
+            <label><input type="radio" name="sos" value="Blocked drain or sewage"><span>Blocked drain / sewage</span></label>
+            <label><input type="radio" name="sos" value="No water"><span>No water</span></label>
+            <label><input type="radio" name="sos" value="Something else"><span>Other</span></label>
+          </div></div>
+          <div class="field"><label for="sAddr">Street address &amp; suburb *</label><input id="sAddr" placeholder="e.g. 12 Oak Ave, Linden"></div>
+          <div class="f2">
+            <div class="field"><label for="sName">Your name *</label><input id="sName" placeholder="e.g. Naledi"></div>
+            <div class="field"><label for="sPhone">Phone *</label><input id="sPhone" type="tel" placeholder="e.g. 082 123 4567"></div>
+          </div>
+          <div class="field"><label>Water off at the mains?</label><div class="chips">
+            <label><input type="radio" name="mains" value="Yes"><span>Yes</span></label>
+            <label><input type="radio" name="mains" value="No / can't find it"><span>No / can't find it</span></label>
+          </div></div>
+          <p class="err">Please choose what's happening and add your address, name and phone.</p>
+          <button class="btn red" type="submit">Send urgent WhatsApp <i class="fa-brands fa-whatsapp"></i></button>
+        </div>
+        <div class="sent"><div class="ok" style="background:#FBEDEC;color:var(--red)"><i class="fa-solid fa-truck-fast"></i></div><h3>Ready to send</h3><p>Open WhatsApp and press send. Add a photo if you can.</p><div class="row"><a class="btn red wa" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> Open WhatsApp</a><button class="btn dark edit" type="button">Edit</button></div></div>
+      </form>
+    </div>
+
+    <div class="phone-wrap reveal">
+      <div class="phone"><div class="screen">
+        <div class="wa-head"><span class="av"><i class="fa-solid fa-droplet"></i></span><div><b>Plumb Eezi Plumbers</b><small id="waStatus">Business account</small></div></div>
+        <div class="wa-body"><div class="wa-in" id="waIn">Hi! Tell us what you need and Glen will get back to you 💧</div><div class="wa-msg empty" id="waMsg">Pick a job to start your message…</div></div>
+        <div class="wa-foot"><span class="in">Message</span><span class="send"><i class="fa-solid fa-paper-plane"></i></span></div>
+      </div></div>
+      <p class="phone-cap"><i class="fa-solid fa-eye"></i> Live preview: exactly what Glen receives</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="cta">
+  <canvas id="bubbles"></canvas>
+  <div class="wrap in reveal">
+    <div class="kicker" style="justify-content:center"><i class="fa-solid fa-droplet"></i> Plumb Eezi Plumbers</div>
+    <h2>Nearly 30 years of <em>getting it right.</em></h2>
+    <p>Planned job or emergency, it starts with one WhatsApp.</p>
+    <div class="row">
+      <a class="btn" href="#quote" data-mode="plan">Plan a job <i class="fa-solid fa-arrow-right"></i></a>
+      <a class="btn line" href="https://wa.me/27618808606"><i class="fa-brands fa-whatsapp"></i> 061 880 8606</a>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap">
+  <div class="f-row">
+    <div><a class="brand" href="#hero" style="margin-bottom:14px"><span class="logo"><i class="fa-solid fa-droplet"></i></span><span><b>Plumb Eezi</b><small>Plumbing · Pools · Ponds</small></span></a><p style="max-width:320px">Plumbing Johannesburg homes, rental properties and industrial estates since 2003.</p></div>
+    <div><h4>Services</h4><p>Geysers · Leaks · Drains</p><p>Installations · Garden taps</p><p>Pools · Ponds · Water features</p></div>
+    <div><h4>Contact</h4><a href="https://wa.me/27618808606">WhatsApp 061 880 8606</a><p>Johannesburg &amp; surrounds</p></div>
+  </div>
+  <div class="f-bottom">© 2026 Plumb Eezi Plumbers · Sample by ISO Ltd</div>
+</div></footer>
+
+<a class="fab" href="https://wa.me/27618808606" aria-label="WhatsApp Plumb Eezi"><i class="fa-brands fa-whatsapp"></i></a>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const U = (id, w = 1400) => `https://images.unsplash.com/photo-${id}?w=${w}&q=85`;
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fine = matchMedia('(pointer:fine)').matches;
+const WA = '27618808606';
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+
+// ---------- hero: water shimmer + ripple rings ----------
+if (!reduced && fine) $('heroBg').classList.add('wavy');
+(() => {
+  const c = $('ripples'), ctx = c.getContext('2d'), rings = [];
+  const size = () => { c.width = c.offsetWidth * devicePixelRatio; c.height = c.offsetHeight * devicePixelRatio; };
+  size(); addEventListener('resize', size);
+  const add = (x, y, big) => rings.push({ x: x * devicePixelRatio, y: y * devicePixelRatio, r: 0, a: big ? .55 : .3, s: big ? 3.2 : 2 });
+  let last = 0;
+  $('hero').addEventListener('pointermove', e => { const t = performance.now(); if (t - last < 90) return; last = t; const r = c.getBoundingClientRect(); add(e.clientX - r.left, e.clientY - r.top); });
+  $('hero').addEventListener('pointerdown', e => { const r = c.getBoundingClientRect(); add(e.clientX - r.left, e.clientY - r.top, true); });
+  if (reduced) return;
+  setInterval(() => add(Math.random() * c.offsetWidth, Math.random() * c.offsetHeight, Math.random() > .6), 900);
+  (function loop() {
+    ctx.clearRect(0, 0, c.width, c.height);
+    for (let i = rings.length - 1; i >= 0; i--) {
+      const g = rings[i]; g.r += g.s * devicePixelRatio; g.a -= .005;
+      if (g.a <= 0) { rings.splice(i, 1); continue; }
+      ctx.beginPath(); ctx.arc(g.x, g.y, g.r, 0, 7); ctx.strokeStyle = `rgba(125,211,252,${g.a})`; ctx.lineWidth = 1.4 * devicePixelRatio; ctx.stroke();
+      ctx.beginPath(); ctx.arc(g.x, g.y, g.r * .62, 0, 7); ctx.strokeStyle = `rgba(255,255,255,${g.a * .6})`; ctx.stroke();
+    }
+    requestAnimationFrame(loop);
+  })();
+})();
+
+// ---------- service tabs ----------
+const TABS = {
+  plumbing: { img: '1676210134190-3f2c0d5cf58d', badge: ['Since 2003', 'Plumbing Joburg'], h: 'Plumbing', p: 'Everyday fixes and full installations for homes, rentals and industrial sites. Nothing too small.', list: [['fa-fire-flame-simple', 'Geysers'], ['fa-droplet-slash', 'Leaks & burst pipes'], ['fa-arrow-down-wide-short', 'Blocked drains'], ['fa-toilet', 'Bathroom points'], ['fa-faucet', 'Garden taps'], ['fa-screwdriver-wrench', 'New installations']], pick: 'leak' },
+  pools: { img: '1787237876710-286560d4ff2f', badge: ['Pools', 'Built & plumbed'], h: 'Pools', p: 'New pools, pool plumbing, pumps and filters. Built properly the first time so they stay clear and running.', list: [['fa-water-ladder', 'New pools'], ['fa-gears', 'Pumps & filters'], ['fa-faucet-drip', 'Pool plumbing'], ['fa-screwdriver-wrench', 'Repairs & leaks']], pick: 'pool' },
+  ponds: { img: '1766585464494-76431778646c', badge: ['Royal standard', 'Water features'], h: 'Ponds & water features', p: 'Koi ponds, waterfalls and fountains, designed and plumbed so the water keeps moving and the fish stay happy.', list: [['fa-fish', 'Koi ponds'], ['fa-water', 'Waterfalls'], ['fa-fan', 'Fountains'], ['fa-gem', 'Feature walls']], pick: 'pond' }
+};
+const pImg = $('pImg');
+Object.entries(TABS).forEach(([k, t]) => { const d = document.createElement('div'); d.className = 'im'; d.dataset.k = k; d.style.backgroundImage = `url('${U(t.img, 1200)}')`; pImg.prepend(d); });
+function setTab(k) {
+  const t = TABS[k];
+  document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.t === k));
+  const on = document.querySelector(`#tabs button[data-t="${k}"]`), pill = $('tabPill');
+  pill.style.left = on.offsetLeft + 'px'; pill.style.width = on.offsetWidth + 'px';
+  pImg.querySelectorAll('.im').forEach(im => { const act = im.dataset.k === k; if (act) { im.style.zIndex = 1; im.classList.remove('on'); void im.offsetWidth; im.classList.add('on'); } else { im.style.zIndex = 0; } });
+  setTimeout(() => pImg.querySelectorAll('.im').forEach(im => { if (im.dataset.k !== k) im.classList.remove('on'); }), 1000);
+  $('pBadge').innerHTML = `<b>${t.badge[0]}</b>${t.badge[1]}`;
+  $('pBody').innerHTML = `<div class="fade-swap" style="display:flex;flex-direction:column;height:100%"><h3>${t.h}</h3><p>${t.p}</p><ul class="p-list">${t.list.map(([i, l]) => `<li><i class="fa-solid ${i}"></i>${l}</li>`).join('')}</ul><a class="btn dark" href="#quote" data-pick="${t.pick}">Quote ${t.h.toLowerCase()} <i class="fa-solid fa-arrow-right"></i></a></div>`;
+}
+document.querySelectorAll('#tabs button').forEach(b => b.addEventListener('click', () => { setTab(b.dataset.t); clearInterval(autoTab); }));
+setTab('plumbing'); addEventListener('resize', () => setTab(document.querySelector('#tabs button.on').dataset.t));
+const order = ['plumbing', 'pools', 'ponds'];
+let autoTab = reduced ? null : setInterval(() => { const cur = document.querySelector('#tabs button.on').dataset.t; setTab(order[(order.indexOf(cur) + 1) % 3]); }, 5500);
+
+// ---------- quote: plan + emergency with live phone ----------
+const chips = (name, opts, multi) => `<div class="chips">${opts.map(o => `<label><input type="${multi ? 'checkbox' : 'radio'}" name="${name}" value="${o}"><span>${o}</span></label>`).join('')}</div>`;
+const sel = (id, opts) => `<select id="${id}">${opts.map(o => `<option>${o}</option>`).join('')}</select>`;
+const JOBS = {
+  leak: { label: 'Leak or pipe', icon: 'fa-droplet-slash', q: [
+    { k: 'Where', html: () => chips('Where', ['Inside the house', 'Outside / garden', 'In a wall or ceiling', 'Not sure']) },
+    { k: 'How bad', html: () => chips('HowBad', ['Slow drip', 'Steady leak', 'Water bill went up']) }] },
+  geyser: { label: 'Geyser', icon: 'fa-fire-flame-simple', q: [
+    { k: 'Problem', html: () => chips('Geyser', ['No hot water', 'Leaking', 'Replace old geyser', 'New installation']) },
+    { k: 'Size', html: () => sel('GSize', ['Not sure', '100 L', '150 L', '200 L', '250 L +']) }] },
+  drain: { label: 'Blocked drain', icon: 'fa-arrow-down-wide-short', q: [
+    { k: 'Where', html: () => chips('DWhere', ['Kitchen', 'Bathroom / toilet', 'Outside manhole']) },
+    { k: 'How long', html: () => chips('DLong', ['Just started', 'A few days', 'Keeps coming back']) }] },
+  install: { label: 'New installation', icon: 'fa-screwdriver-wrench', q: [
+    { k: 'What', html: () => chips('What', ['Bathroom', 'Kitchen', 'Garden taps', 'Irrigation', 'Water tank'], true) },
+    { k: 'Project', html: () => chips('Proj', ['Renovation', 'New build', 'Small addition']) }] },
+  pool: { label: 'Pool', icon: 'fa-water-ladder', q: [
+    { k: 'Job', html: () => chips('PJob', ['New pool', 'Pump or filter', 'Pool plumbing', 'Leak']) },
+    { k: 'Size', html: () => sel('PSize', ['Not sure', 'Small (about 6 x 3 m)', 'Medium (about 8 x 4 m)', 'Large (10 x 5 m +)']) }] },
+  pond: { label: 'Pond or water feature', icon: 'fa-fish', q: [
+    { k: 'Feature', html: () => chips('Feature', ['Koi pond', 'Waterfall', 'Fountain', 'Feature wall'], true) },
+    { k: 'Size', html: () => sel('FSize', ['Not sure', 'Small (under 5 m²)', 'Medium (5 to 15 m²)', 'Large (15 m² +)']) },
+    { k: 'Fish', html: () => chips('Fish', ['Yes, koi or fish', 'No fish']) }] },
+  property: { label: 'Rental / property', icon: 'fa-building', q: [
+    { k: 'Units', html: () => sel('Units', ['1 to 5', '6 to 20', '21 to 50', '50 +']) },
+    { k: 'Type', html: () => chips('PType', ['Flats', 'Townhouses', 'Houses', 'Industrial units'], true) },
+    { k: 'Need', html: () => chips('Need', ['Monthly maintenance plan', 'One-off job']) }] },
+  other: { label: 'Something else', icon: 'fa-ellipsis', q: [
+    { k: 'Details', html: () => `<textarea id="Other" rows="2" placeholder="Tell Glen what you need"></textarea>` }] }
+};
+$('types').innerHTML = Object.entries(JOBS).map(([k, j]) => `<label><input type="radio" name="job" value="${k}"><span><i class="fa-solid ${j.icon}"></i>${j.label}</span></label>`).join('');
+const radio = n => (document.querySelector(`input[name="${n}"]:checked`) || {}).value;
+function showQ(k) { const j = JOBS[k]; $('dynIn').innerHTML = `<div class="dt">${j.label}: quick questions</div>` + j.q.map(q => `<div class="field"><label>${q.k}</label>${q.html()}</div>`).join(''); $('dyn').classList.add('show'); build(); }
+document.querySelectorAll('input[name="job"]').forEach(r => r.addEventListener('change', () => showQ(r.value)));
+const answers = () => [...$('dynIn').querySelectorAll('.field')].map(f => { const l = f.querySelector('label').textContent, s = f.querySelector('select,textarea'); const v = s ? s.value.trim() : [...f.querySelectorAll('input:checked')].map(i => i.value).join(', '); return v ? `${l}: ${v}` : null; }).filter(Boolean);
+
+let mode = 'plan', lastText = '';
+function compose() {
+  if (mode === 'sos') {
+    const what = radio('sos'), addr = $('sAddr').value.trim(), n = $('sName').value.trim(), p = $('sPhone').value.trim(), mains = radio('mains');
+    if (!what && !addr) return '';
+    const out = ['🚨 EMERGENCY', ''];
+    if (what) out.push(`Problem: ${what}`);
+    if (addr) out.push(`Address: ${addr}`);
+    if (mains) out.push(`Water off at mains: ${mains}`);
+    if (n || p) out.push('');
+    if (n) out.push(`Name: ${n}`); if (p) out.push(`Phone: ${p}`);
+    return out.join('\n');
+  }
+  const job = radio('job'); if (!job) return '';
+  const out = [`Hi Glen, I'd like a quote.`, '', `Job: ${JOBS[job].label}`, ...answers()];
+  const loc = $('loc').value.trim(), when = radio('when'), n = $('name').value.trim(), p = $('phone').value.trim();
+  if (loc) out.push(`Suburb: ${loc}`); if (when) out.push(`When: ${when}`);
+  if (n || p) out.push(''); if (n) out.push(`Name: ${n}`); if (p) out.push(`Phone: ${p}`);
+  return out.join('\n');
+}
+function build() {
+  const text = compose(), m = $('waMsg'), d = new Date(), hh = `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+  if (!text) { m.className = 'wa-msg empty'; m.textContent = mode === 'sos' ? 'Tell us what\'s happening…' : 'Pick a job to start your message…'; }
+  else { const prev = lastText.split('\n'); m.className = 'wa-msg'; m.innerHTML = text.split('\n').map(l => !l || prev.includes(l) ? esc(l) : `<span class="hl">${esc(l)}</span>`).join('\n') + `<span class="t">${hh} ✓✓</span>`; }
+  lastText = text;
+}
+['planForm', 'sosForm'].forEach(id => { $(id).addEventListener('input', build); $(id).addEventListener('change', build); });
+
+function setMode(m) {
+  mode = m; document.body.classList.toggle('sos', m === 'sos');
+  document.querySelectorAll('.switch button').forEach(b => b.classList.toggle('on', b.dataset.mode === m));
+  $('waIn').textContent = m === 'sos' ? 'Emergency? Send it here and Glen gets it straight away 🚨' : 'Hi! Tell us what you need and Glen will get back to you 💧';
+  $('waStatus').textContent = m === 'sos' ? 'Urgent line' : 'Business account';
+  lastText = ''; build();
+}
+function goQuote() { const t = $('quote'); lenis ? lenis.scrollTo(t, { offset: -50 }) : t.scrollIntoView({ behavior: 'smooth' }); }
+document.addEventListener('click', e => {
+  const m = e.target.closest('[data-mode]'); if (m) { if (m.tagName === 'A') e.preventDefault(); setMode(m.dataset.mode); if (m.tagName === 'A') goQuote(); return; }
+  const p = e.target.closest('[data-pick]'); if (p) { e.preventDefault(); setMode('plan'); const r = document.querySelector(`input[name="job"][value="${p.dataset.pick}"]`); if (r) { r.checked = true; showQ(r.value); } goQuote(); }
+});
+function wire(form, valid, extra) {
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    if (!valid()) { form.querySelector('.err').style.display = 'block'; return; }
+    form.querySelector('.err').style.display = 'none';
+    form.querySelector('.wa').href = `https://wa.me/${WA}?text=${encodeURIComponent(compose() + extra)}`;
+    form.querySelector('.fbody').style.display = 'none'; form.querySelector('.sent').classList.add('show');
+    if (window.gsap && !reduced) gsap.from(form.querySelector('.sent .ok'), { scale: 0, rotate: -120, duration: .7, ease: 'back.out(2)' });
+  });
+  form.querySelector('.edit').addEventListener('click', () => { form.querySelector('.sent').classList.remove('show'); form.querySelector('.fbody').style.display = 'block'; });
+}
+wire($('planForm'), () => radio('job') && $('name').value.trim() && $('phone').value.trim() && $('loc').value.trim(), `\n\nI'll send a photo next.`);
+wire($('sosForm'), () => radio('sos') && $('sAddr').value.trim() && $('sName').value.trim() && $('sPhone').value.trim(), `\n\nPhoto coming next.`);
+
+// ---------- CTA bubbles ----------
+(() => {
+  const c = $('bubbles'), ctx = c.getContext('2d'); let W, H, B = [];
+  const size = () => { W = c.width = c.offsetWidth; H = c.height = c.offsetHeight; B = Array.from({ length: 34 }, () => ({ x: Math.random() * W, y: Math.random() * H, r: 2 + Math.random() * 7, s: .3 + Math.random() * .9, w: Math.random() * 6 })); };
+  size(); addEventListener('resize', size);
+  if (reduced) return;
+  let vis = false; new IntersectionObserver(e => vis = e[0].isIntersecting).observe(c);
+  (function loop(t) {
+    if (vis) { ctx.clearRect(0, 0, W, H); B.forEach(b => { b.y -= b.s; if (b.y < -10) { b.y = H + 10; b.x = Math.random() * W; } const x = b.x + Math.sin(t / 900 + b.w) * 8; ctx.beginPath(); ctx.arc(x, b.y, b.r, 0, 7); ctx.strokeStyle = 'rgba(125,211,252,.5)'; ctx.lineWidth = 1.2; ctx.stroke(); ctx.beginPath(); ctx.arc(x - b.r * .35, b.y - b.r * .35, b.r * .25, 0, 7); ctx.fillStyle = 'rgba(255,255,255,.55)'; ctx.fill(); }); }
+    requestAnimationFrame(loop);
+  })(0);
+})();
+
+// ---------- motion ----------
+const setBar = () => document.documentElement.style.setProperty('--bar', $('sampleBar').offsetHeight + 'px');
+setBar(); addEventListener('resize', setBar);
+let lenis = null;
+if (window.Lenis && !reduced) lenis = new Lenis({ lerp: .085 });
+addEventListener('scroll', () => $('nav').classList.toggle('solid', scrollY > 60), { passive: true });
+document.querySelectorAll('a[href^="#"]:not([data-mode]):not([data-pick])').forEach(a => a.addEventListener('click', e => { const t = document.querySelector(a.getAttribute('href')); if (!t) return; e.preventDefault(); lenis ? lenis.scrollTo(t, { offset: -50 }) : t.scrollIntoView({ behavior: 'smooth' }); }));
+document.querySelectorAll('.btn').forEach(b => b.addEventListener('pointermove', e => { const r = b.getBoundingClientRect(); b.style.setProperty('--x', e.clientX - r.left + 'px'); b.style.setProperty('--y', e.clientY - r.top + 'px'); }));
+
+const STORY = [[0, 'Plumb Eezi starts in Johannesburg'], [.3, 'Homes across Joburg'], [.55, 'The preferred supplier for property & industry'], [.8, 'A water feature for the King of Eswatini'], [.98, 'Still the plumber Joburg calls']];
+function storyAt(p) {
+  $('year').textContent = Math.round(2003 + p * 23);
+  $('trackFill').style.transform = `scaleX(${p})`;
+  let sub = STORY[0][1]; STORY.forEach(([at, s]) => { if (p >= at) sub = s; }); $('yearSub').textContent = sub;
+  document.querySelectorAll('.mile').forEach(m => m.classList.toggle('on', p >= +m.dataset.at - .02));
+}
+
+if (window.gsap && window.ScrollTrigger && !reduced) {
+  gsap.registerPlugin(ScrollTrigger);
+  if (lenis) { lenis.on('scroll', ScrollTrigger.update); gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0); }
+  gsap.to('#dropFill', { scaleY: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: .3 } });
+
+  gsap.from('.hero-h .w span', { yPercent: 115, duration: 1.1, stagger: .07, ease: 'power4.out', delay: .15 });
+  gsap.from('.h-in', { opacity: 0, y: 30, duration: .9, stagger: .12, ease: 'power3.out', delay: .5 });
+  gsap.from('header.nav', { y: -30, opacity: 0, duration: .8, delay: .2 });
+  gsap.to('#heroBg', { yPercent: 14, scale: 1.08, ease: 'none', scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true } });
+  gsap.to('.hero-in', { yPercent: 22, opacity: .15, ease: 'none', scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true } });
+  const cnt = document.querySelector('.count'), o = { v: 0 };
+  gsap.to(o, { v: 30, duration: 2.4, delay: .9, ease: 'expo.out', onUpdate: () => cnt.textContent = Math.round(o.v) });
+
+  // story: pin and scrub 2003 -> 2026
+  ScrollTrigger.create({ trigger: '#story', start: 'top top', end: '+=180%', pin: '#storyIn', scrub: true, onUpdate: s => storyAt(s.progress) });
+  storyAt(0);
+
+  gsap.utils.toArray('.reveal').forEach(el => gsap.to(el, { opacity: 1, y: 0, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 88%' } }));
+
+  // royal: parallax + line reveal
+  gsap.fromTo('#royalBg', { yPercent: -8 }, { yPercent: 8, ease: 'none', scrollTrigger: { trigger: '#royal', start: 'top bottom', end: 'bottom top', scrub: true } });
+  gsap.from('.royal h2 .ln span', { yPercent: 110, stagger: .12, duration: 1.1, ease: 'power4.out', scrollTrigger: { trigger: '#royal', start: 'top 60%' } });
+  gsap.from('.royal .crown', { scale: 0, rotate: -180, duration: 1, ease: 'back.out(1.8)', scrollTrigger: { trigger: '#royal', start: 'top 60%' } });
+} else {
+  document.body.classList.add('static');
+  storyAt(1);
+  document.querySelector('.count').textContent = 30;
+}
+</script>
+</body>
+</html>
