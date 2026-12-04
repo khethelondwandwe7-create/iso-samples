@@ -49,7 +49,7 @@
 .mirror:hover .frame{transform:translateY(-8px)}
 .mirror:hover img{transform:scale(1.06);filter:saturate(1.05)}
 .mirror:hover .shine{transform:translateX(60%)}
-.mirror .pill{position:absolute;top:16%;left:50%;transform:translateX(-50%);z-index:3;white-space:nowrap}
+.mirror .pill{position:absolute;top:9%;left:50%;transform:translateX(-50%);z-index:3;white-space:nowrap}
 .mirror .cap{position:absolute;left:0;right:0;bottom:0;padding:18px 16px 20px;z-index:3;text-align:center}
 .mirror .cap b{display:block;font-family:var(--display);font-size:clamp(1.4rem,2vw,1.75rem)}
 .mirror .cap small{display:block;font-size:.82rem;color:rgba(245,236,221,.72);margin-top:2px}
@@ -59,7 +59,9 @@
 @media (max-width:700px){
   .mirrors{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;margin-inline:calc(-1*var(--pad));padding:10px var(--pad) 26px;scrollbar-width:none}
   .mirrors::-webkit-scrollbar{display:none}
-  .mirror{flex:0 0 72%;scroll-snap-align:center}
+  .mirrors>*{flex:0 0 74%;scroll-snap-align:center;min-width:0}
+  .mirror .frame{aspect-ratio:3/4.2}
+  .mirror .cap b{font-size:1.7rem}
 }
 .any-card{margin-top:clamp(28px,4vw,44px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;padding:26px 30px;border-radius:24px;border:1px dashed rgba(var(--brass-rgb),.45);background:rgba(var(--brass-rgb),.05)}
 .any-card p{color:rgba(245,236,221,.75)}
@@ -264,3 +266,10 @@
 .hero .rv[data-d="4"],.bhero .rv[data-d="4"]{animation-delay:.32s}
 @keyframes rise{from{opacity:0;transform:translateY(28px)}}
 @media (prefers-reduced-motion:reduce){.hero .rv,.bhero .rv{animation:none}}
+.mdots{display:none}
+@media (max-width:700px){
+  .mdots{display:flex;justify-content:center;gap:8px;margin-top:2px}
+  .mdots i{width:8px;height:8px;border-radius:9px;background:rgba(245,236,221,.25);transition:width .3s var(--ease),background .3s;cursor:pointer}
+  .mdots i.on{width:26px;background:var(--brass-hi)}
+  .mirrors>.rv{opacity:1;transform:none}
+}

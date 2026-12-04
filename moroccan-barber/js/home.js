@@ -42,3 +42,20 @@ paint(); subscribe(paint); setInterval(paint, 30000);
 
 const bar = $('.mbar');
 if (bar) addEventListener('scroll', () => bar.classList.toggle('show', scrollY > innerHeight * .6), { passive: true });
+
+// phone: swipe dots under the barber cards
+const row = $('.mirrors');
+if (row) {
+  const dots = Object.assign(document.createElement('div'), { className: 'mdots' });
+  dots.innerHTML = [...row.children].map(() => '<i></i>').join('');
+  row.after(dots);
+  const mark = () => {
+    const r = row.getBoundingClientRect(); const mid = r.left + r.width / 2;
+    const off = k => { const b = k.getBoundingClientRect(); return Math.abs(b.left + b.width / 2 - mid); };
+    const kids = [...row.children];
+    const i = kids.reduce((b, k, j) => off(k) < off(kids[b]) ? j : b, 0);
+    [...dots.children].forEach((d, j) => d.classList.toggle('on', j === i));
+  };
+  row.addEventListener('scroll', mark, { passive: true }); mark();
+  [...dots.children].forEach((d, j) => d.onclick = () => row.children[j].scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' }));
+}

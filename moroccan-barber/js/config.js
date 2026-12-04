@@ -37,7 +37,7 @@ export const BARBERS = [
     id: 'lwazi', name: 'Lwazi', title: 'Skin fades & waves',
     specialties: ['Skin fades', '360 waves', 'Tapers', 'Line-ups'],
     days: [1, 2, 3, 4, 5, 6], start: 8, end: 18,
-    photo: '1587064712555-6e206484699b', pos: '50% 22%',
+    photo: '1648389824823-483ec5ca228a', pos: '50% 20%',
     bio: 'Lwazi is the one the regulars queue for on a Saturday. Clean skin fades, waves that sit right for weeks, and a line-up you can set your watch to.',
     signature: { name: 'Mid skin fade with a sharp line-up', note: 'Blended from skin to length in one smooth pass, finished with a razor edge.' },
     work: [
@@ -55,7 +55,7 @@ export const BARBERS = [
     bio: 'Thabo treats a beard like a cut. He shapes it to your face, sharpens the cheek line and finishes with a hot towel that makes Monday feel far away.',
     signature: { name: 'Beard sculpt & hot towel', note: 'Shape, line, hot towel, balm. Thirty minutes you will want to book again.' },
     work: [
-      ['1648389824823-483ec5ca228a', 'Beard line'],
+      ['1587064712555-6e206484699b', 'Beard & fade'],
       ['1717089256239-dc2ed4d9dfc6', 'Razor line-up'],
       ['1612214070442-3c806a722f0b', 'Full beard shape'],
       ['1584119164246-461d43e9bab3', 'Sculpted beard'],
