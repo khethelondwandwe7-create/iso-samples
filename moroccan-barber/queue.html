@@ -195,6 +195,7 @@ render();
 const typing = () => document.activeElement?.matches('input') && !localStorage.getItem(MYQ);
 const refresh = () => { if ($('#called').classList.contains('on') || typing()) return; if (!localStorage.getItem(MYQ)) keepInputs(); render(); };
 subscribe(refresh);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
 setInterval(refresh, 30000);
 </script>
 </body>

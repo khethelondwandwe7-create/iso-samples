@@ -160,6 +160,7 @@ function showCall(msg) {
 }
 
 render(); tickClock();
+document.addEventListener('visibilitychange', () => { if (!document.hidden) render(); });
 setInterval(tickClock, 5000); setInterval(render, 20000);
 subscribe(m => { if (m.type === 'called' && m.token) showCall(m); else render(); });
 let mt; addEventListener('mousemove', () => { document.body.classList.add('cur'); clearTimeout(mt); mt = setTimeout(() => document.body.classList.remove('cur'), 2500); });

@@ -402,6 +402,9 @@ subscribe(m => {
 });
 setInterval(() => { if (!$('#sheet').classList.contains('on')) paint(); }, 30000);
 addEventListener('storage', () => checkNew());
+// phones pause background tabs: catch up the moment this tab is looked at again
+document.addEventListener('visibilitychange', () => { if (!document.hidden && me) { checkNew(); if (!$('#alert').classList.contains('on')) paint(); } });
+addEventListener('pageshow', () => { if (me) checkNew(); });
 
 if (me) shell(); else login();
 </script>
