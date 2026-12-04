@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>لوحة المالك · Moroccan Barber</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#140C0A">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/base.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<style>
+body{background:var(--ink3);color:var(--cream);min-height:100svh}
+html[lang=ar] body{font-family:var(--arabic-ui)}
+html[lang=ar] h1,html[lang=ar] h2,html[lang=ar] h3{font-family:var(--arabic-ui);font-weight:800;letter-spacing:0}
+body::before{content:"";position:fixed;inset:0;background:var(--zellige);background-size:64px;opacity:.35;pointer-events:none}
+.o{position:relative;width:min(1240px,100% - 2*var(--pad));margin:0 auto;padding:26px 0 120px}
+.top{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.top img{width:56px;height:56px}
+.top h1{font-size:clamp(1.6rem,3.4vw,2.4rem);line-height:1.15}
+.top small{display:block;color:rgba(245,236,221,.55);font-size:.95rem}
+.top .star{width:64px;height:64px}
+.lang{margin-inline-start:auto;display:flex;border-radius:99px;background:rgba(255,255,255,.06);padding:4px}
+.lang button{padding:9px 18px;border-radius:99px;font-weight:700;font-size:.92rem;font-family:var(--arabic-ui)}
+.lang button.on{background:var(--brass);color:var(--ink)}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin:30px 0}
+.kpi{padding:22px;border-radius:24px;background:rgba(255,255,255,.04);border:1px solid rgba(var(--brass-rgb),.16);position:relative;overflow:hidden}
+.kpi.main{background:linear-gradient(140deg,var(--red-deep),var(--red));border-color:transparent}
+.kpi span{font-size:.9rem;color:rgba(245,236,221,.65)}
+.kpi b{display:block;font-family:var(--display);font-size:clamp(2rem,3.4vw,2.8rem);line-height:1.1;margin-top:6px;font-variant-numeric:tabular-nums}
+.kpi.main span{color:rgba(255,255,255,.8)}
+.kpi small{font-size:.8rem;color:rgba(245,236,221,.5)}
+@media (max-width:980px){.kpis{grid-template-columns:repeat(2,1fr)}.kpi.main{grid-column:1/-1}}
+.grid{display:grid;grid-template-columns:1.35fr 1fr;gap:18px}
+@media (max-width:980px){.grid{grid-template-columns:1fr}}
+.card{padding:clamp(20px,3vw,30px);border-radius:28px;background:rgba(26,16,13,.85);border:1px solid rgba(245,236,221,.07)}
+.card h2{font-size:1.35rem;margin-bottom:4px}
+.card>p{color:rgba(245,236,221,.55);font-size:.92rem;margin-bottom:20px}
+.chairs{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.ch{text-align:center;padding:18px 8px 16px;border-radius:999px 999px 20px 20px;background:rgba(255,255,255,.035);border:1px solid rgba(var(--brass-rgb),.2)}
+.ch img{width:66px;height:66px;border-radius:50%;object-fit:cover;border:2px solid var(--brass);margin:0 auto 10px}
+.ch b{font-family:var(--display);font-size:1.2rem;display:block}
+.ch .st{display:inline-flex;align-items:center;gap:6px;margin:8px 0;padding:4px 10px;border-radius:99px;font-size:.78rem;font-weight:700;background:rgba(255,255,255,.06)}
+.ch .st i{width:7px;height:7px;border-radius:50%}
+.ch .st.free i{background:#4ADE80}.ch .st.busy i{background:var(--brass-hi)}.ch .st.off i{background:#888}
+.ch .cnt{font-size:.82rem;color:rgba(245,236,221,.6)}
+.ch .cnt b{display:inline;font-size:1.1rem;color:var(--brass-hi)}
+.ch .who{font-size:.8rem;color:rgba(245,236,221,.7);min-height:1.3em}
+@media (max-width:700px){.chairs{grid-template-columns:repeat(3,1fr)}}
+.heat{display:grid;grid-template-columns:auto repeat(10,1fr);gap:5px;font-size:.78rem}
+.heat .h{color:rgba(245,236,221,.5);text-align:center;font-variant-numeric:tabular-nums}
+.heat .d{color:rgba(245,236,221,.75);font-weight:700;padding-inline-end:8px;display:flex;align-items:center;white-space:nowrap}
+.heat .c{aspect-ratio:1.25;border-radius:8px;background:rgba(255,255,255,.03);transition:transform .2s;position:relative}
+.heat .c:hover{transform:scale(1.15);z-index:2}
+.heat .c.x{background:repeating-linear-gradient(45deg,transparent 0 4px,rgba(255,255,255,.04) 4px 6px)}
+.heat .c.top{outline:2px solid var(--brass-hi);outline-offset:1px}
+.heat .c.low{outline:2px dashed #86EFAC;outline-offset:1px}
+.scale{display:flex;align-items:center;gap:10px;margin-top:14px;font-size:.8rem;color:rgba(245,236,221,.55)}
+.scale i{flex:0 0 140px;height:10px;border-radius:9px;background:linear-gradient(90deg,rgba(201,162,74,.15),#C9A24A,#D11F28)}
+html[dir=rtl] .scale i{background:linear-gradient(270deg,rgba(201,162,74,.15),#C9A24A,#D11F28)}
+.insights{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.insights div{padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.04);font-size:.9rem}
+.insights b{display:block;color:var(--brass-hi);font-size:1rem}
+.bars{display:grid;gap:14px}
+.bar{display:grid;grid-template-columns:90px 1fr 48px;align-items:center;gap:12px}
+.bar span{font-weight:700}
+.bar div{height:14px;border-radius:9px;background:rgba(255,255,255,.05);overflow:hidden}
+.bar div i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--brass),var(--red-hi));transform-origin:left;animation:grow 1.2s var(--ease) both}
+html[dir=rtl] .bar div i{transform-origin:right;background:linear-gradient(270deg,var(--brass),var(--red-hi))}
+@keyframes grow{from{transform:scaleX(0)}}
+.bar em{font-style:normal;font-family:var(--display);font-size:1.2rem;color:var(--brass-hi);text-align:end}
+.note{margin-top:16px;font-size:.82rem;color:rgba(245,236,221,.45)}
+.feed{list-style:none;display:grid;gap:8px;max-height:330px;overflow:auto}
+.feed li{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.035);font-size:.9rem;animation:fin .6s var(--ease)}
+.feed li i{flex:none;width:10px;height:10px;border-radius:50%}
+.feed li small{margin-inline-start:auto;color:rgba(245,236,221,.45);font-variant-numeric:tabular-nums}
+@keyframes fin{from{opacity:0;transform:translateY(-8px)}}
+</style>
+</head>
+<body>
+<main class="o">
+  <header class="top">
+    <img src="assets/logo.svg" alt="">
+    <div><h1 data-t="title"></h1><small id="date"></small></div>
+    <canvas class="star" id="star" aria-hidden="true"></canvas>
+    <div class="lang" role="group" aria-label="Language"><button data-l="ar">عربي</button><button data-l="en">English</button></div>
+  </header>
+  <section class="kpis" id="kpis"></section>
+  <div class="grid">
+    <section class="card"><h2 data-t="chairs"></h2><p data-t="chairsSub"></p><div class="chairs" id="chairs"></div></section>
+    <section class="card"><h2 data-t="feed"></h2><p data-t="feedSub"></p><ul class="feed" id="feed"></ul></section>
+    <section class="card"><h2 data-t="heat"></h2><p data-t="heatSub"></p><div class="heat" id="heat"></div><div class="scale"><span data-t="quiet"></span><i></i><span data-t="busy"></span></div><div class="insights" id="insights"></div></section>
+    <section class="card"><h2 data-t="week"></h2><p data-t="weekSub"></p><div class="bars" id="bars"></div><p class="note" data-t="demo"></p></section>
+  </div>
+</main>
+
+<script type="module">
+import { BARBERS, photo, serviceById } from './js/config.js';
+import { load, subscribe, clock, addDays, barberStatus, chairOf, todayTotals, shortName, hhmm } from './js/store.js';
+import { $, $$, demoDock } from './js/ui.js';
+
+demoDock();
+import('./js/three-objects.js').then(m => m.mountStar($('#star'), { speed: .4 })).catch(() => {});
+
+// Arabic copy is a first draft: have a native speaker check it before the owner sees it.
+const T = {
+  ar: {
+    title: 'لوحة المالك', takings: 'إيرادات اليوم', cuts: 'قصّات منجزة', bookings: 'حجوزات اليوم', waiting: 'في الانتظار الآن', noshows: 'لم يحضروا',
+    estimate: 'تقديري حسب قائمة الأسعار', chairs: 'الكراسي الآن', chairsSub: 'من يعمل، ومن على الكرسي، وكم قصّة أنجز كل حلاق اليوم.',
+    free: 'متاح', busy: 'مشغول · ~{n} د', off: 'غير متواجد', today: 'اليوم:', feed: 'ما يحدث الآن', feedSub: 'كل حجز وكل زبون يدخل، لحظة بلحظة.',
+    heat: 'أوقات الذروة', heatSub: 'عدد الزبائن في كل ساعة، متوسط آخر ٨ أسابيع.', quiet: 'هادئ', busyL: 'مزدحم',
+    busiestT: 'الأكثر ازدحاماً', quietestT: 'الأهدأ', promo: 'وقت مناسب لعرض خاص', staff: 'أضف حلاقاً في هذا الوقت',
+    week: 'هذا الأسبوع', weekSub: 'عدد القصّات لكل حلاق في آخر ٧ أيام.', demo: 'بيانات تجريبية للعرض فقط.',
+    days: ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'],
+    evBooking: 'حجز جديد مع {b}', evWalk: 'زبون جديد في الطابور ({t})', evCalled: '{t} إلى كرسي {b}', evDone: 'انتهت قصّة عند {b}', evNoshow: 'لم يحضر: {n}',
+    locale: 'ar-MA',
+  },
+  en: {
+    title: 'Owner dashboard', takings: "Today's takings", cuts: 'Cuts done', bookings: "Today's bookings", waiting: 'Waiting now', noshows: 'No-shows',
+    estimate: 'estimated from the price list', chairs: 'Chairs right now', chairsSub: "Who's in, who's cutting, and how many cuts each barber has done today.",
+    free: 'Free', busy: 'Busy · ~{n} min', off: 'Not in', today: 'Today:', feed: 'Live in the shop', feedSub: 'Every booking and walk-in, as it happens.',
+    heat: 'Busy hours', heatSub: 'Clients per hour, average of the last 8 weeks.', quiet: 'Quiet', busyL: 'Busy',
+    busiestT: 'Busiest', quietestT: 'Quietest', promo: 'good time for a special', staff: 'put an extra barber on',
+    week: 'This week', weekSub: 'Cuts per barber over the last 7 days.', demo: 'Demo data for the presentation only.',
+    days: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+    evBooking: 'New booking with {b}', evWalk: 'Walk-in joined the queue ({t})', evCalled: '{t} to {b}\'s chair', evDone: '{b} finished a cut', evNoshow: 'No-show: {n}',
+    locale: 'en-ZA',
+  },
+};
+let L = localStorage.getItem('mb-owner-lang') || 'ar';
+const t = (k, v = {}) => (T[L][k] ?? k).replace(/\{(\w+)\}/g, (_, x) => v[x]);
+const feed = [];
+
+function setLang(l) {
+  L = l; localStorage.setItem('mb-owner-lang', l);
+  document.documentElement.lang = l; document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr';
+  $$('[data-l]').forEach(b => b.classList.toggle('on', b.dataset.l === l));
+  $$('[data-t]').forEach(el => el.textContent = t(el.dataset.t === 'busy' ? 'busyL' : el.dataset.t));
+  render();
+}
+$$('[data-l]').forEach(b => b.onclick = () => setLang(b.dataset.l));
+
+function render() {
+  const st = load();
+  const { date } = clock();
+  const tot = todayTotals(st);
+  $('#date').textContent = new Date().toLocaleDateString(T[L].locale, { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Africa/Johannesburg' });
+  $('#kpis').innerHTML = `
+    <div class="kpi main"><span>${t('takings')}</span><b>R ${tot.takings.toLocaleString('en-ZA')}</b><small style="color:rgba(255,255,255,.7)">${t('estimate')}</small></div>
+    <div class="kpi"><span>${t('cuts')}</span><b>${tot.cuts}</b></div>
+    <div class="kpi"><span>${t('bookings')}</span><b>${tot.bookings}</b></div>
+    <div class="kpi"><span>${t('waiting')}</span><b>${tot.waiting}</b></div>
+    <div class="kpi"><span>${t('noshows')}</span><b>${tot.noshows}</b></div>`;
+  $('#chairs').innerHTML = BARBERS.map(b => {
+    const s = barberStatus(st, b); const cur = chairOf(st, b.id);
+    return `<div class="ch"><img src="${photo(b.photo, 160)}" alt="" style="object-position:${b.pos}"><b>${b.name}</b>
+      <span class="st ${s.state}"><i></i>${s.state === 'busy' ? t('busy', { n: s.left }) : t(s.state)}</span>
+      <div class="who">${cur ? shortName(cur.name) : '&nbsp;'}</div><div class="cnt">${t('today')} <b>${tot.perBarber[b.id]}</b></div></div>`;
+  }).join('');
+
+  // heat map: Monday first
+  const order = [1, 2, 3, 4, 5, 6, 0];
+  const vals = st.heat.flat().filter(v => v !== null);
+  const max = Math.max(...vals);
+  let best = null, worst = null;
+  order.forEach(d => st.heat[d].forEach((v, h) => { if (v === null) return; if (!best || v > best.v) best = { d, h, v }; if (!worst || v < worst.v) worst = { d, h, v }; }));
+  const col = v => { const k = v / max; return k < .5 ? `rgba(201,162,74,${.12 + k * 1.5})` : `rgb(${Math.round(201 + (209 - 201) * (k - .5) * 2)},${Math.round(162 - (162 - 31) * (k - .5) * 2)},${Math.round(74 - (74 - 40) * (k - .5) * 2)})`; };
+  $('#heat').innerHTML = `<span></span>${Array.from({ length: 10 }, (_, h) => `<span class="h">${8 + h}</span>`).join('')}` +
+    order.map(d => `<span class="d">${T[L].days[d].slice(0, L === 'ar' ? 99 : 3)}</span>${st.heat[d].map((v, h) => v === null ? '<span class="c x"></span>' : `<span class="c ${best.d === d && best.h === h ? 'top' : ''} ${worst.d === d && worst.h === h ? 'low' : ''}" style="background:${col(v)}" title="${T[L].days[d]} ${8 + h}:00 · ${v}"></span>`).join('')}`).join('');
+  $('#insights').innerHTML = `<div><b>${t('busiestT')}</b>${T[L].days[best.d]} ${hhmm((8 + best.h) * 60)} · ${t('staff')}</div><div><b>${t('quietestT')}</b>${T[L].days[worst.d]} ${hhmm((8 + worst.h) * 60)} · ${t('promo')}</div>`;
+
+  // week per barber
+  const since = addDays(date, -6);
+  const counts = Object.fromEntries(BARBERS.map(b => [b.id, st.history.filter(h => h.barberId === b.id && h.date >= since && h.date < date).length * 4 + tot.perBarber[b.id]]));
+  const top = Math.max(1, ...Object.values(counts));
+  $('#bars').innerHTML = BARBERS.map(b => `<div class="bar"><span>${b.name}</span><div><i style="width:${counts[b.id] / top * 100}%"></i></div><em>${counts[b.id]}</em></div>`).join('');
+
+  // live feed: today's done items as a starting point
+  if (!feed.length) {
+    const items = [...st.bookings.filter(x => x.date === date && x.status === 'done').map(x => ({ b: x.barberId, at: x.time })), ...st.queue.filter(x => x.status === 'done').map(x => ({ b: x.assigned, at: x.startedAt }))].sort((a, z) => z.at - a.at).slice(0, 6);
+    items.forEach(x => feed.push({ k: 'evDone', v: { b: BARBERS.find(b => b.id === x.b).name }, at: hhmm(x.at + 25), c: '#4ADE80' }));
+  }
+  $('#feed').innerHTML = feed.slice(0, 14).map(f => `<li><i style="background:${f.c}"></i>${t(f.k, f.v)}<small>${f.at}</small></li>`).join('');
+}
+
+subscribe(m => {
+  const now = hhmm(clock().mins);
+  const name = id => BARBERS.find(b => b.id === id)?.name || '';
+  if (m.type === 'booking') feed.unshift({ k: 'evBooking', v: { b: name(m.barberId) }, at: now, c: '#E4C67F' });
+  if (m.type === 'queue' && m.barberId) feed.unshift({ k: 'evWalk', v: { t: load().queue.at(-1)?.token || '' }, at: now, c: '#FCA5A5' });
+  if (m.type === 'called' && m.token) feed.unshift({ k: 'evCalled', v: { t: m.token, b: name(m.barberId) }, at: now, c: '#D11F28' });
+  render();
+});
+setInterval(render, 30000);
+setLang(L);
+</script>
+</body>
+</html>

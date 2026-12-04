@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Walk-in queue · Moroccan Barber, Jackal Creek</title>
+<meta name="description" content="Join the walk-in queue at Moroccan Barber from your phone. See your place in line live and get called when your chair is ready.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#140C0A">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/base.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<style>
+body{background:var(--ink3);color:var(--cream);min-height:100svh}
+body::before{content:"";position:fixed;inset:0;background:var(--zellige);background-size:64px;opacity:.55;pointer-events:none;mask-image:linear-gradient(180deg,#000,transparent 70%);-webkit-mask-image:linear-gradient(180deg,#000,transparent 70%)}
+body::after{content:"";position:fixed;width:120vmax;height:120vmax;left:50%;top:-80vmax;transform:translateX(-50%);background:radial-gradient(circle,rgba(168,18,26,.35),transparent 60%);pointer-events:none}
+.q{position:relative;z-index:1;width:min(560px,100% - 40px);margin:0 auto;padding:28px 0 140px}
+.q-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:34px}
+.q-top a{display:flex;align-items:center;gap:10px;text-decoration:none}
+.q-top img{width:42px;height:42px}
+.q-top b{font-family:var(--display);font-size:1.1rem}
+.q-top .pill{background:rgba(255,255,255,.06)}
+h1{font-size:clamp(2.3rem,9vw,3.4rem);margin:14px 0 12px}
+.lede{color:rgba(245,236,221,.7)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:30px 0 34px}
+.stat{padding:20px;border-radius:22px;background:rgba(255,255,255,.04);border:1px solid rgba(var(--brass-rgb),.18)}
+.stat b{display:block;font-family:var(--display);font-size:2.4rem;line-height:1;color:var(--brass-hi)}
+.stat span{font-size:.88rem;color:rgba(245,236,221,.65)}
+.lbl{display:block;font-size:.8rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:rgba(245,236,221,.55);margin:28px 0 12px}
+.chips{display:flex;gap:10px;overflow-x:auto;margin:0 -20px;padding:4px 20px 10px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;display:flex;flex-direction:column;align-items:center;gap:6px;width:92px;padding:14px 8px 12px;border-radius:20px;background:rgba(255,255,255,.04);border:2px solid rgba(255,255,255,.06);transition:.25s var(--ease)}
+.chip img,.chip .anyav{width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid rgba(var(--brass-rgb),.5)}
+.chip .anyav{display:grid;place-items:center;background:linear-gradient(135deg,var(--brass-hi),var(--brass));color:var(--red-deep)}
+.chip b{font-size:.9rem}
+.chip small{font-size:.7rem;color:rgba(245,236,221,.55);white-space:nowrap}
+.chip small.free{color:#86EFAC}
+.chip.on{border-color:var(--brass);background:rgba(var(--brass-rgb),.12);transform:translateY(-3px)}
+.chip:disabled{opacity:.35}
+.svc{display:flex;flex-wrap:wrap;gap:8px}
+.svc button{padding:12px 16px;border-radius:999px;border:1px solid rgba(245,236,221,.18);font-weight:600;font-size:.92rem}
+.svc button.on{background:var(--cream);color:var(--ink);border-color:var(--cream)}
+.field{display:block;margin-top:14px}
+.field input{width:100%;height:58px;padding:0 18px;border-radius:18px;border:1.5px solid rgba(245,236,221,.16);background:rgba(255,255,255,.05);font-size:1.05rem;color:var(--cream)}
+.field input::placeholder{color:rgba(245,236,221,.35)}
+.field input:focus{outline:0;border-color:var(--brass)}
+.err{color:#FCA5A5;font-weight:700;min-height:1.4em;margin-top:10px;font-size:.92rem}
+.go{position:fixed;left:0;right:0;bottom:0;z-index:5;padding:14px 20px calc(16px + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(14,8,7,.95) 30%)}
+.go .btn{width:min(560px,100%);margin:0 auto;display:flex;min-height:60px;font-size:1.08rem}
+/* ticket */
+.tk{text-align:center}
+.tk-coin{height:250px;margin:-6px -20px 0}
+.tk-coin canvas{width:100%;height:100%}
+.tk-coin.no3d{display:none}
+.tk-pos{font-family:var(--display);font-size:clamp(2.2rem,9vw,3rem);line-height:1.05;margin-top:6px}
+.tk-pos em{font-style:normal;color:var(--brass-hi)}
+.ring{position:relative;width:200px;height:200px;margin:28px auto 8px}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:10;stroke-linecap:round}
+.ring .bg{stroke:rgba(255,255,255,.07)}
+.ring .fg{stroke:url(#gr);transition:stroke-dashoffset 1.2s var(--ease)}
+.ring div{position:absolute;inset:0;display:grid;place-content:center}
+.ring b{font-family:var(--display);font-size:3.2rem;line-height:1}
+.ring span{font-size:.85rem;color:rgba(245,236,221,.6)}
+.facts{display:grid;gap:0;margin:26px 0;border-radius:22px;background:rgba(255,255,255,.04);border:1px solid rgba(var(--brass-rgb),.18);text-align:left}
+.facts div{display:flex;justify-content:space-between;gap:12px;padding:16px 20px;border-bottom:1px solid rgba(255,255,255,.06)}
+.facts div:last-child{border:0}
+.facts span{color:rgba(245,236,221,.6)}
+.tip{display:flex;gap:12px;align-items:flex-start;text-align:left;padding:16px 18px;border-radius:18px;background:rgba(74,222,128,.08);color:#BBF7D0;font-size:.92rem}
+.demo-dock{bottom:calc(96px + env(safe-area-inset-bottom))}
+.q .eyebrow{color:var(--brass-hi)}
+.leave{margin-top:22px;color:rgba(245,236,221,.55);text-decoration:underline;font-size:.92rem}
+/* called */
+.called{position:fixed;inset:0;z-index:150;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px;background:radial-gradient(circle at 50% 40%,var(--red-hi),var(--red-deep) 70%);color:#fff;opacity:0;pointer-events:none;transition:opacity .5s}
+.called.on{opacity:1;pointer-events:auto}
+.called::before{content:"";position:absolute;inset:0;background:var(--zellige);background-size:64px;mix-blend-mode:overlay;opacity:.9}
+.called>*{position:relative}
+.called .tok{font-family:var(--display);font-size:clamp(4rem,22vw,7rem);line-height:1;color:var(--brass-hi);animation:pop 1s var(--ease)}
+.called h2{font-size:clamp(2rem,8vw,3rem);margin:14px 0 8px}
+.called p{color:rgba(255,255,255,.85);font-size:1.1rem}
+@keyframes pop{0%{transform:scale(.3);opacity:0}60%{transform:scale(1.12)}100%{transform:none;opacity:1}}
+.called .btn{margin-top:30px}
+</style>
+</head>
+<body>
+<main class="q">
+  <header class="q-top"><a href="index.html"><img src="assets/logo.svg" alt=""><b>Moroccan Barber</b></a><span class="pill free"><i></i>Queue open</span></header>
+  <div id="view"></div>
+</main>
+<div class="go" id="go" hidden><button class="btn btn-red" id="goBtn">Get my token</button></div>
+<div class="called" id="called" role="alertdialog" aria-live="assertive"><div class="tok" id="calledTok"></div><h2 id="calledH">It's your turn</h2><p id="calledP"></p><div><button class="btn btn-brass" id="calledOk">On my way</button></div></div>
+
+<script type="module">
+import { BARBERS, photo, barberById, serviceById } from './js/config.js';
+import { load, subscribe, clock, worksAt, barberStatus, waiting, queueEta, joinQueue, leaveQueue, shortName } from './js/store.js';
+import { $, $$, esc, ICON, demoDock, toast } from './js/ui.js';
+
+demoDock();
+const MYQ = 'mb-myq', ME = 'mb-me';
+const pre = new URLSearchParams(location.search).get('b');
+const F = { barberId: pre && barberById(pre) ? pre : 'any', serviceId: 'gents' };
+let coinMounted = false, lastStatus = null;
+
+const ord = n => n + (['th', 'st', 'nd', 'rd'][(n % 100 - 20) % 10] || ['th', 'st', 'nd', 'rd'][n % 100] || 'th');
+const mine = st => { const id = localStorage.getItem(MYQ); return id ? st.queue.find(x => x.id === id) : null; };
+
+function render() {
+  const st = load();
+  const me = mine(st);
+  if (me && (me.status === 'waiting' || me.status === 'chair')) return ticket(st, me);
+  if (me && me.status !== 'waiting') localStorage.removeItem(MYQ);
+  form(st);
+}
+
+function form(st) {
+  coinMounted = false;
+  const { date, mins } = clock();
+  const q = waiting(st);
+  const eta = queueEta(st, { id: 'zz', barberId: F.barberId, joinedAt: 1e9 });
+  const saved = JSON.parse(localStorage.getItem(ME) || '{}');
+  $('#view').innerHTML = `
+    <span class="eyebrow">Walk-in queue · ${new Date().toLocaleDateString('en-ZA', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'Africa/Johannesburg' })}</span>
+    <h1>Hold your place.<br>Not the wall.</h1>
+    <p class="lede">Join from here, go grab a coffee in Jackal Creek, and come back when you're nearly up.</p>
+    <div class="stats"><div class="stat"><b>${q.length}</b><span>people waiting</span></div><div class="stat"><b>${eta.closed ? 'n/a' : eta.eta ? '~' + eta.eta : '0'}</b><span>${eta.closed ? 'not in today' : 'minute wait for you'}</span></div></div>
+    <span class="lbl">Who do you want?</span>
+    <div class="chips">
+      <button class="chip ${F.barberId === 'any' ? 'on' : ''}" data-b="any"><span class="anyav">${ICON.star}</span><b>Anyone</b><small class="free">Fastest</small></button>
+      ${BARBERS.map(b => { const s = barberStatus(st, b); const off = !worksAt(b, date, mins); return `<button class="chip ${F.barberId === b.id ? 'on' : ''}" data-b="${b.id}" ${off ? 'disabled' : ''}><img src="${photo(b.photo, 140)}" alt="" style="object-position:${b.pos}"><b>${b.name}</b><small class="${s.state}">${off ? 'Off today' : s.state === 'free' ? 'Free now' : q.filter(x => x.barberId === b.id).length + ' waiting'}</small></button>`; }).join('')}
+    </div>
+    <span class="lbl">What are you in for?</span>
+    <div class="svc">${['gents', 'kids', 'beard', 'head', 'face', 'pension'].map(id => `<button class="${F.serviceId === id ? 'on' : ''}" data-s="${id}">${serviceById(id).name.replace(' (under 12)', '')}</button>`).join('')}</div>
+    <span class="lbl">Your details</span>
+    <label class="field"><input id="nm" autocomplete="name" placeholder="Your name" value="${esc(saved.name || '')}"></label>
+    <label class="field"><input id="ph" type="tel" inputmode="tel" autocomplete="tel" placeholder="WhatsApp number (for your call-up)" value="${esc(saved.phone || '')}"></label>
+    <p class="err" id="err" role="alert"></p>`;
+  $('#go').hidden = false;
+  $$('[data-b]').forEach(b => b.onclick = () => { F.barberId = b.dataset.b; keepInputs(); render(); });
+  $$('[data-s]').forEach(b => b.onclick = () => { F.serviceId = b.dataset.s; keepInputs(); render(); });
+}
+function keepInputs() { const n = $('#nm')?.value, p = $('#ph')?.value; if (n || p) localStorage.setItem(ME, JSON.stringify({ name: n, phone: p })); }
+
+$('#goBtn').onclick = () => {
+  const name = $('#nm').value.trim(), phone = $('#ph').value.trim();
+  if (name.length < 2) return ($('#err').textContent = 'Add your name so the barber can call you.');
+  const d = phone.replace(/\D/g, '');
+  if (d && (d.length < 9 || d.length > 12)) return ($('#err').textContent = 'That WhatsApp number looks short.');
+  localStorage.setItem(ME, JSON.stringify({ name, phone }));
+  const item = joinQueue({ barberId: F.barberId, name, phone, serviceId: F.serviceId });
+  localStorage.setItem(MYQ, item.id);
+  if (navigator.userActivation?.hasBeenActive) navigator.vibrate?.(40);
+  scrollTo({ top: 0, behavior: 'smooth' });
+  render();
+};
+
+function ticket(st, me) {
+  $('#go').hidden = true;
+  if (me.status === 'chair') return callUp(me);
+  const e = queueEta(st, me);
+  const total = Math.max(e.position, 6);
+  const C = 2 * Math.PI * 88;
+  const who = me.barberId === 'any' ? 'First available' : barberById(me.barberId).name;
+  if (!coinMounted) {
+    $('#view').innerHTML = `<div class="tk">
+      <div class="tk-coin"><canvas aria-label="Your token ${me.token}"></canvas></div>
+      <span class="eyebrow">Token ${me.token}</span>
+      <p class="tk-pos" id="pos"></p>
+      <div class="ring"><svg viewBox="0 0 200 200"><defs><linearGradient id="gr"><stop offset="0" stop-color="#E4C67F"/><stop offset="1" stop-color="#D11F28"/></linearGradient></defs><circle class="bg" cx="100" cy="100" r="88"/><circle class="fg" id="arc" cx="100" cy="100" r="88" stroke-dasharray="${C}" stroke-dashoffset="${C}"/></svg><div><b id="eta"></b><span>minutes, roughly</span></div></div>
+      <div class="facts"><div><span>Name</span><b>${esc(shortName(me.name))}</b></div><div><span>Barber</span><b>${who}</b></div><div><span>For</span><b>${serviceById(me.serviceId).name}</b></div><div><span>Joined</span><b>${String(Math.floor(me.joinedAt / 60)).padStart(2, '0')}:${String(me.joinedAt % 60).padStart(2, '0')}</b></div></div>
+      <div class="tip">${ICON.wa}<span>Keep this page open, or go walk around: we'll WhatsApp you when you're 2nd in line.</span></div>
+      <button class="leave" id="leave">Leave the queue</button>
+    </div>`;
+    coinMounted = true;
+    import('./js/three-objects.js').then(async m => { const c = await m.mountCoin($('.tk-coin canvas'), { code: me.token, line: who.toUpperCase() }); c?.flip(); }).catch(() => $('.tk-coin').classList.add('no3d'));
+    $('#leave').onclick = () => { if (confirm('Leave the queue? You\'ll lose your place.')) { leaveQueue(me.id); localStorage.removeItem(MYQ); toast('You left the queue'); render(); } };
+  }
+  $('#pos').innerHTML = e.position === 1 ? `You're <em>next</em>` : `You're <em>${ord(e.position)}</em> in line`;
+  $('#eta').textContent = e.eta ? e.eta : '0';
+  requestAnimationFrame(() => { $('#arc').style.strokeDashoffset = C * (1 - Math.max(.08, 1 - (e.position - 1) / total)); });
+  if (lastStatus !== null && e.position < lastStatus) { toast(`You moved up: ${ord(e.position)} in line`); navigator.userActivation?.hasBeenActive && navigator.vibrate?.(60); }
+  lastStatus = e.position;
+}
+
+function callUp(me) {
+  const b = barberById(me.assigned);
+  $('#calledTok').textContent = me.token;
+  $('#calledH').textContent = `It's your turn, ${esc(me.name.split(' ')[0])}`;
+  $('#calledP').textContent = `${b.name}'s chair is ready for you.`;
+  $('#called').classList.add('on');
+  navigator.userActivation?.hasBeenActive && navigator.vibrate?.([200, 100, 200, 100, 400]);
+}
+$('#calledOk').onclick = () => { $('#called').classList.remove('on'); localStorage.removeItem(MYQ); coinMounted = false; render(); };
+
+render();
+const typing = () => document.activeElement?.matches('input') && !localStorage.getItem(MYQ);
+const refresh = () => { if ($('#called').classList.contains('on') || typing()) return; if (!localStorage.getItem(MYQ)) keepInputs(); render(); };
+subscribe(refresh);
+setInterval(refresh, 30000);
+</script>
+</body>
+</html>

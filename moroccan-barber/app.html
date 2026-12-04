@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chair · Moroccan Barber</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0E0807">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="stylesheet" href="css/base.css">
+<style>
+:root{--bg:#0E0807;--card:#1A110E;--card2:#231713;--line:rgba(245,236,221,.08);--dim:rgba(245,236,221,.55)}
+body{background:var(--bg);color:var(--cream);min-height:100svh;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+.app{width:min(520px,100%);margin:0 auto;min-height:100svh;position:relative;padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+@media (min-width:700px){body{background:radial-gradient(circle at 50% 0,#2a0f0f,var(--bg) 60%)}.app{border-left:1px solid var(--line);border-right:1px solid var(--line)}}
+/* login */
+.login{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:40px 24px;text-align:center}
+.login img.logo{width:84px;margin:0 auto 18px}
+.login h1{font-size:2.2rem}
+.login p{color:var(--dim);margin:8px 0 30px}
+.who-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.who-grid button{display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 6px;border-radius:22px;background:var(--card);border:1px solid var(--line);transition:.2s}
+.who-grid button:active{transform:scale(.96)}
+.who-grid img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:2px solid var(--brass)}
+.who-grid b{font-family:var(--display);font-size:1.1rem}
+.pin{margin-top:10px}
+.pin-me{display:flex;flex-direction:column;align-items:center;gap:10px;margin-bottom:22px}
+.pin-me img{width:84px;height:84px;border-radius:50%;object-fit:cover;border:3px solid var(--brass)}
+.dots{display:flex;gap:16px;justify-content:center;margin:8px 0 26px}
+.dots i{width:16px;height:16px;border-radius:50%;border:2px solid var(--brass);transition:.2s}
+.dots i.on{background:var(--brass)}
+.dots.bad{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;width:min(300px,100%);margin:0 auto}
+.pad button{height:68px;border-radius:50%;width:68px;margin:0 auto;font-size:1.6rem;font-weight:600;background:var(--card);border:1px solid var(--line)}
+.pad button:active{background:var(--brass);color:var(--ink)}
+.hint{margin-top:22px;font-size:.85rem;color:var(--dim)}
+/* shell */
+.head{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;padding:calc(14px + env(safe-area-inset-top)) 20px 14px;background:rgba(14,8,7,.86);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.head img{width:46px;height:46px;border-radius:50%;object-fit:cover;border:2px solid var(--brass)}
+.head b{display:block;font-family:var(--display);font-size:1.25rem;line-height:1.1}
+.head small{color:var(--dim);font-size:.82rem}
+.head .out{margin-left:auto;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--card)}
+.pad-x{padding:0 20px}
+.chair{margin:18px 20px 0;padding:22px;border-radius:28px;position:relative;overflow:hidden;background:linear-gradient(140deg,#7E0D13,#A8121A 60%,#C21A23);box-shadow:0 30px 60px -30px rgba(168,18,26,.8)}
+.chair::before{content:"";position:absolute;inset:0;background:var(--zellige);background-size:48px;mix-blend-mode:overlay;opacity:.8}
+.chair>*{position:relative}
+.chair.free{background:linear-gradient(140deg,#1F2A1F,#183A25);box-shadow:0 30px 60px -30px rgba(34,197,94,.45)}
+.chair small{font-size:.75rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.7)}
+.chair h2{font-size:2rem;margin:6px 0 2px}
+.chair p{color:rgba(255,255,255,.8)}
+.chair .timer{position:absolute;right:22px;top:22px;text-align:right}
+.chair .timer b{font-family:var(--display);font-size:2.2rem;line-height:1;display:block;font-variant-numeric:tabular-nums}
+.chair .acts{display:flex;gap:10px;margin-top:20px}
+.chair .acts .btn{flex:1;min-height:54px}
+.btn-white{background:#fff;color:var(--ink)}
+.btn-glass{background:rgba(255,255,255,.14);color:#fff}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:16px 20px 0}
+.stats div{padding:14px 6px;border-radius:18px;background:var(--card);text-align:center}
+.stats b{display:block;font-family:var(--display);font-size:1.6rem;line-height:1;color:var(--brass-hi)}
+.stats span{font-size:.7rem;color:var(--dim);font-weight:600}
+.days{display:flex;gap:8px;overflow-x:auto;padding:18px 20px 4px;scrollbar-width:none}
+.days::-webkit-scrollbar{display:none}
+.days button{flex:none;width:58px;padding:10px 0;border-radius:16px;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;align-items:center}
+.days button small{font-size:.7rem;color:var(--dim);font-weight:700}
+.days button b{font-family:var(--display);font-size:1.3rem;line-height:1.2}
+.days button i{font-style:normal;font-size:.68rem;font-weight:800;color:var(--brass-hi)}
+.days button.on{background:var(--cream);color:var(--ink)}.days button.on small{color:var(--muted)}.days button.on i{color:var(--red)}
+.days button.off{opacity:.35}
+.sec-t{display:flex;justify-content:space-between;align-items:baseline;padding:22px 20px 10px}
+.sec-t h3{font-size:1.3rem}
+.sec-t span{font-size:.82rem;color:var(--dim)}
+.legend{display:flex;gap:14px;padding:0 20px 10px;font-size:.75rem;color:var(--dim)}
+.legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+/* timeline rows */
+.list{display:grid;gap:8px;padding:0 20px}
+.row{position:relative;border-radius:20px;overflow:hidden;background:var(--card2)}
+.row .bgL,.row .bgR{position:absolute;inset:0;display:flex;align-items:center;padding:0 22px;font-weight:800;font-size:.85rem;letter-spacing:.1em;text-transform:uppercase}
+.row .bgR{background:#166534;color:#BBF7D0}
+.row .bgL{background:#7F1D1D;color:#FECACA;justify-content:flex-end}
+.row .in{position:relative;display:grid;grid-template-columns:56px 1fr auto;gap:12px;align-items:center;padding:14px 16px;background:var(--card);border-radius:20px;touch-action:pan-y;transition:transform .3s var(--ease)}
+.row .in.drag{transition:none}
+.row .t{font-family:var(--display);font-size:1.15rem;font-variant-numeric:tabular-nums}
+.row .n b{display:block;font-weight:700}
+.row .n small{color:var(--dim);font-size:.82rem}
+.tag{font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:5px 9px;border-radius:99px;white-space:nowrap}
+.tag.bk{background:rgba(var(--brass-rgb),.16);color:var(--brass-hi)}
+.tag.wk{background:rgba(209,31,40,.18);color:#FCA5A5}
+.tag.ph{background:rgba(147,197,253,.14);color:#BFDBFE}
+.row.done .in>*{opacity:.42}
+.row:not(.booked):not(.chair) .bgL,.row:not(.booked):not(.chair) .bgR,.row.chair .bgL,.row[data-kind=walkin] .bgL{display:none}
+.demo-dock{bottom:calc(92px + env(safe-area-inset-bottom))}
+.row.noshow .n b{text-decoration:line-through;color:var(--dim)}
+.row.noshow .tag{background:rgba(255,255,255,.06);color:var(--dim)}
+.row.chair .in{background:linear-gradient(90deg,rgba(168,18,26,.35),var(--card) 70%);box-shadow:inset 3px 0 0 var(--red-hi)}
+.row.new .in{animation:glow 2.4s 2}
+@keyframes glow{50%{box-shadow:0 0 0 2px var(--brass-hi),0 0 30px rgba(var(--brass-rgb),.4)}}
+.now-line{display:flex;align-items:center;gap:10px;color:var(--red-hi);font-size:.75rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:2px 4px}
+.now-line::after{content:"";flex:1;height:2px;background:var(--red-hi);border-radius:2px}
+.empty{padding:30px 20px;text-align:center;color:var(--dim)}
+.swipe-hint{padding:8px 20px 0;font-size:.78rem;color:var(--dim);text-align:center}
+/* follow ups */
+.fu{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;padding:16px;border-radius:20px;background:var(--card)}
+.fu b{display:block}
+.fu small{color:var(--dim);font-size:.82rem}
+.fu .late{color:#FCA5A5;font-weight:700}
+.fu a{display:grid;place-items:center;width:50px;height:50px;border-radius:50%;background:#1F7A45;color:#fff}
+.banner{margin:0 20px 12px;padding:16px 18px;border-radius:20px;background:linear-gradient(135deg,rgba(var(--brass-rgb),.18),rgba(var(--brass-rgb),.05));border:1px solid rgba(var(--brass-rgb),.3);font-size:.9rem}
+.banner b{color:var(--brass-hi)}
+/* tabs */
+.tabs{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:min(520px,100%);z-index:30;display:grid;grid-template-columns:repeat(3,1fr);padding:8px 10px calc(10px + env(safe-area-inset-bottom));background:rgba(14,8,7,.92);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--line)}
+.tabs button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 0;font-size:.74rem;font-weight:700;color:var(--dim);position:relative}
+.tabs button.on{color:var(--brass-hi)}
+.tabs button em{position:absolute;top:2px;left:calc(50% + 8px);min-width:20px;height:20px;padding:0 6px;border-radius:99px;background:var(--red-hi);color:#fff;font-style:normal;font-size:.7rem;display:grid;place-items:center}
+/* sheet */
+.sheet{position:fixed;inset:0;z-index:60;pointer-events:none}
+.sheet .scrim{position:absolute;inset:0;background:rgba(0,0,0,.6);opacity:0;transition:.3s}
+.sheet .box{position:absolute;left:50%;bottom:0;width:min(520px,100%);max-height:88svh;overflow:auto;transform:translate(-50%,105%);transition:transform .45s var(--ease);background:#160E0B;border-radius:28px 28px 0 0;padding:12px 22px calc(26px + env(safe-area-inset-bottom));border-top:1px solid rgba(var(--brass-rgb),.3);user-select:text;-webkit-user-select:text}
+.sheet.on{pointer-events:auto}.sheet.on .scrim{opacity:1}.sheet.on .box{transform:translate(-50%,0)}
+.grab{width:44px;height:5px;border-radius:9px;background:rgba(255,255,255,.2);margin:0 auto 18px}
+.cl-h{display:flex;align-items:center;gap:14px}
+.cl-h .av{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--card2);font-family:var(--display);font-size:1.4rem;color:var(--brass-hi)}
+.cl-h b{font-family:var(--display);font-size:1.5rem;display:block}
+.cl-h small{color:var(--dim)}
+.kv{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:18px 0}
+.kv div{padding:12px;border-radius:16px;background:var(--card);text-align:center}
+.kv b{display:block;font-family:var(--display);font-size:1.3rem;color:var(--brass-hi)}
+.kv span{font-size:.72rem;color:var(--dim)}
+.note{width:100%;min-height:96px;padding:14px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:var(--cream);resize:vertical;font-size:.95rem}
+.note:focus{outline:0;border-color:var(--brass)}
+.lbl{display:block;font-size:.75rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin:16px 0 8px}
+.hist{list-style:none;display:grid;gap:6px}
+.hist li{display:flex;justify-content:space-between;padding:10px 14px;border-radius:12px;background:var(--card);font-size:.9rem}
+.hist li span{color:var(--dim)}
+.sheet .acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.sheet .acts .btn{min-height:52px}
+.btn-wa{background:#1F7A45;color:#fff}
+/* alert */
+.alert{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px;background:radial-gradient(circle at 50% 35%,#C9A24A,#7A5B1E 40%,#1a0f08 80%);opacity:0;pointer-events:none;transition:opacity .4s}
+.alert.on{opacity:1;pointer-events:auto}
+.alert::before{content:"";position:absolute;inset:0;background:var(--zellige);background-size:56px;mix-blend-mode:overlay}
+.alert>*{position:relative}
+.alert .ring{width:120px;height:120px;margin:0 auto 22px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--brass-hi);box-shadow:0 0 0 0 rgba(228,198,127,.7);animation:ring 1.4s infinite}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(228,198,127,.7)}100%{box-shadow:0 0 0 40px rgba(228,198,127,0)}}
+.alert.on .ring svg{animation:wiggle .5s 4}
+@keyframes wiggle{25%{transform:rotate(-14deg)}75%{transform:rotate(14deg)}}
+.alert small{font-weight:800;letter-spacing:.24em;text-transform:uppercase;color:rgba(255,255,255,.8)}
+.alert h2{font-size:clamp(2.2rem,10vw,3rem);margin:8px 0 4px;color:#fff}
+.alert p{font-size:1.15rem;color:rgba(255,255,255,.85)}
+.alert .card{margin:22px auto 0;padding:18px 22px;border-radius:20px;background:rgba(14,8,7,.75);width:min(340px,100%);display:grid;gap:8px;text-align:left}
+.alert .card div{display:flex;justify-content:space-between;gap:10px}
+.alert .card span{color:var(--dim)}
+.alert .btn{margin-top:26px;min-width:220px}
+</style>
+</head>
+<body>
+<div class="app" id="app"></div>
+<div class="sheet" id="sheet"><div class="scrim" data-x></div><div class="box"><div class="grab"></div><div id="sheetBody"></div></div></div>
+<div class="alert" id="alert" role="alertdialog" aria-live="assertive"></div>
+
+<script type="module">
+import { BARBERS, SHOP, photo, barberById, serviceById, priceLabel } from './js/config.js';
+import { load, subscribe, clock, addDays, dowOf, dayLabel, hhmm, itemsFor, chairOf, barberStatus, waiting, queueEta, dueForCut, clientHistory, callNext, finishCurrent, setBooking, saveNote, worksAt, intlPhone, shortName, todayTotals } from './js/store.js';
+import { $, $$, esc, ICON, toast, demoDock, ROOT } from './js/ui.js';
+
+demoDock();
+const KEY = 'mb-barber', PIN = '1234';
+let me = barberById(localStorage.getItem(KEY));
+let tab = 'today', day = null, pin = '', pinFor = null, seenBookings = new Set(), audio;
+
+/* ---------- login ---------- */
+function login() {
+  $('#app').innerHTML = pinFor ? `<div class="login">
+    <div class="pin-me"><img src="${photo(pinFor.photo, 200)}" alt="" style="object-position:${pinFor.pos}"><b style="font-family:var(--display);font-size:1.6rem">${pinFor.name}</b></div>
+    <div class="dots" id="dots">${'<i></i>'.repeat(4)}</div>
+    <div class="pad">${[1, 2, 3, 4, 5, 6, 7, 8, 9, '←', 0, '×'].map(k => `<button data-k="${k}">${k}</button>`).join('')}</div>
+    <p class="hint">Demo PIN: 1234</p></div>`
+  : `<div class="login"><img class="logo" src="assets/logo.svg" alt=""><h1>Who's on the chair?</h1><p>Your bookings, your walk-ins, your regulars.</p>
+    <div class="who-grid">${BARBERS.map(b => `<button data-w="${b.id}"><img src="${photo(b.photo, 160)}" alt="" style="object-position:${b.pos}"><b>${b.name}</b></button>`).join('')}</div></div>`;
+  $$('[data-w]').forEach(b => b.onclick = () => { pinFor = barberById(b.dataset.w); pin = ''; login(); });
+  $$('[data-k]').forEach(b => b.onclick = () => {
+    const k = b.dataset.k;
+    if (k === '×') { pinFor = null; return login(); }
+    if (k === '←') pin = pin.slice(0, -1); else if (pin.length < 4) pin += k;
+    $$('#dots i').forEach((d, i) => d.classList.toggle('on', i < pin.length));
+    if (pin.length === 4) {
+      if (pin === PIN) { me = pinFor; localStorage.setItem(KEY, me.id); unlockAudio(); setTimeout(shell, 150); }
+      else { $('#dots').classList.add('bad'); navigator.userActivation?.hasBeenActive && navigator.vibrate?.(120); setTimeout(() => { pin = ''; login(); }, 450); }
+    }
+  });
+}
+function unlockAudio() { try { audio = new (window.AudioContext || window.webkitAudioContext)(); } catch {} }
+addEventListener('pointerdown', () => { if (!audio) unlockAudio(); else audio.resume?.(); }, { once: false, passive: true });
+
+/* ---------- main ---------- */
+function shell() {
+  const st = load();
+  const { date } = clock();
+  day ??= date;
+  st.bookings.filter(x => x.barberId === me.id).forEach(x => seenBookings.add(x.id));
+  const hr = +new Date().toLocaleTimeString('en-ZA', { hour: '2-digit', hour12: false, timeZone: 'Africa/Johannesburg' });
+  $('#app').innerHTML = `
+    <header class="head"><img src="${photo(me.photo, 120)}" alt="" style="object-position:${me.pos}"><div><b>${hr < 12 ? 'Morning' : hr < 17 ? 'Afternoon' : 'Evening'}, ${me.name}</b><small id="hsub"></small></div>
+      <button class="out" id="out" aria-label="Switch barber"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg></button></header>
+    <div id="main"></div>
+    <nav class="tabs">
+      <button data-tab="today">${ICON.cal}<span>Today</span></button>
+      <button data-tab="walkins">${ICON.user}<span>Walk-ins</span><em id="wkBadge" hidden></em></button>
+      <button data-tab="follow">${ICON.wa}<span>Follow-ups</span><em id="fuBadge" hidden></em></button>
+    </nav>`;
+  $('#out').onclick = () => { localStorage.removeItem(KEY); me = null; pinFor = null; login(); };
+  $$('[data-tab]').forEach(b => b.onclick = () => { tab = b.dataset.tab; scrollTo(0, 0); paint(); });
+  paint();
+}
+
+function paint() {
+  if (!me) return;
+  const st = load();
+  const { date, mins } = clock();
+  const s = barberStatus(st, me);
+  $('#hsub').textContent = `${new Date().toLocaleDateString('en-ZA', { weekday: 'long', day: 'numeric', month: 'short', timeZone: 'Africa/Johannesburg' })} · ${s.state === 'off' ? 'Off now' : s.state === 'busy' ? 'In the chair' : 'Free'}`;
+  $$('[data-tab]').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
+  const myWait = waiting(st).filter(x => x.barberId === me.id || x.barberId === 'any');
+  const due = dueForCut(st, me.id);
+  const wb = $('#wkBadge'); wb.hidden = !myWait.length; wb.textContent = myWait.length;
+  const fb = $('#fuBadge'); fb.hidden = !due.length; fb.textContent = due.length;
+  const main = $('#main');
+
+  if (tab === 'today') {
+    const items = itemsFor(st, me.id, day);
+    const done = items.filter(x => x.status === 'done');
+    const booked = items.filter(x => x.kind === 'booking' && x.status !== 'cancelled');
+    main.innerHTML = `${day === date ? chairCard(st, s, myWait) : ''}
+      ${day === date ? `<div class="stats"><div><b>${booked.length}</b><span>booked</span></div><div><b>${myWait.length}</b><span>waiting</span></div><div><b>${done.length}</b><span>done</span></div><div><b>R${done.reduce((a, x) => a + serviceById(x.serviceId).price, 0)}</b><span>so far</span></div></div>` : ''}
+      <div class="days">${Array.from({ length: 7 }, (_, i) => addDays(date, i)).map(d => { const n = st.bookings.filter(x => x.barberId === me.id && x.date === d && x.status === 'booked').length; const off = !worksAt(me, d); return `<button class="${d === day ? 'on' : ''} ${off ? 'off' : ''}" data-day="${d}"><small>${i0(d, date)}</small><b>${new Date(d + 'T12:00:00Z').getUTCDate()}</b><i>${off ? 'off' : n ? n + ' bk' : '–'}</i></button>`; }).join('')}</div>
+      <div class="sec-t"><h3>${day === date ? 'Today' : dayLabel(day, date)}</h3><span>${items.length} ${items.length === 1 ? 'client' : 'clients'}</span></div>
+      <div class="legend"><span><i style="background:var(--brass-hi)"></i>Booked</span><span><i style="background:#FCA5A5"></i>Walk-in</span><span><i style="background:#BFDBFE"></i>Phoned in</span></div>
+      <div class="list" id="list">${timeline(items, day === date ? mins : null)}</div>
+      ${items.some(x => x.status === 'booked' || x.status === 'chair') ? '<p class="swipe-hint">Swipe right when done, left for a no-show. Tap for client notes.</p>' : ''}`;
+    $$('[data-day]').forEach(b => b.onclick = () => { day = b.dataset.day; paint(); });
+    wireChair(st);
+    wireRows(st);
+  }
+
+  if (tab === 'walkins') {
+    main.innerHTML = `${chairCard(st, s, myWait)}
+      <div class="sec-t"><h3>Waiting for you</h3><span>${myWait.length} in line</span></div>
+      <div class="list">${myWait.map(x => { const e = queueEta(st, x); return `<div class="row"><div class="in"><span class="t" style="color:var(--brass-hi)">${x.token}</span><span class="n"><b>${esc(shortName(x.name))}</b><small>${serviceById(x.serviceId).name} · waiting ${Math.max(1, mins - x.joinedAt)} min</small></span><span class="tag ${x.barberId === 'any' ? 'bk' : 'wk'}">${x.barberId === 'any' ? 'anyone' : 'for you'}</span></div></div>`; }).join('') || '<div class="empty">Nobody waiting. Enjoy the coffee.</div>'}</div>`;
+    wireChair(st);
+  }
+
+  if (tab === 'follow') {
+    main.innerHTML = `<div class="sec-t"><h3>Due for a cut</h3><span>${due.length} regulars</span></div>
+      <div class="banner">These are <b>your</b> regulars who are past their usual gap between cuts and have nothing booked. One tap sends a friendly WhatsApp with your booking link.${due.length ? `<br><br>That's about <b>R${due.reduce((a, c) => a + serviceById(c.last.serviceId).price, 0).toLocaleString('en-ZA')}</b> in cuts waiting to be booked.` : ''}</div>
+      <div class="list">${due.map(c => `<div class="fu" data-cid="${c.cid}"><div><b>${esc(c.name)}</b><small>Last cut ${c.since} days ago · usually every ${c.cadence}</small><br><small class="${c.overdue > 0 ? 'late' : ''}">${c.overdue > 0 ? c.overdue + ' days overdue' : 'due this week'} · ${c.visits} visits</small></div><a href="${followLink(c)}" target="_blank" rel="noopener" aria-label="WhatsApp ${esc(c.name)}">${ICON.wa}</a></div>`).join('') || '<div class="empty">Everyone\'s booked in. Nice.</div>'}</div>`;
+    $$('.fu').forEach(f => f.onclick = e => { if (!e.target.closest('a')) client(f.dataset.cid); });
+  }
+}
+const i0 = (d, today) => d === today ? 'Today' : new Date(d + 'T12:00:00Z').toLocaleDateString('en-ZA', { weekday: 'short', timeZone: 'UTC' });
+
+function chairCard(st, s, myWait) {
+  if (s.state === 'off') return `<div class="chair free" style="background:linear-gradient(140deg,#1d1715,#2a201c)"><small>Your chair</small><h2>Off right now</h2><p>${s.label}. Your bookings are below.</p></div>`;
+  const cur = chairOf(st, me.id);
+  const { date, mins } = clock();
+  const dueBk = st.bookings.filter(x => x.barberId === me.id && x.date === date && x.status === 'booked' && x.time <= mins + 10).sort((a, z) => a.time - z.time)[0];
+  const nxt = dueBk ? `${esc(shortName(dueBk.name))} (booked ${hhmm(dueBk.time)})` : myWait[0] ? `${myWait[0].token} · ${esc(shortName(myWait[0].name))}` : null;
+  if (cur) {
+    const svc = serviceById(cur.serviceId); const start = cur.startedAt ?? cur.time; const el = Math.max(0, mins - start);
+    return `<div class="chair"><div class="timer"><b>${el}′</b><small>of ${svc.mins}</small></div><small>In your chair</small><h2>${esc(shortName(cur.name))}</h2><p>${svc.name} · ${cur.token || 'booked ' + hhmm(cur.time)}</p>
+      <div class="acts"><button class="btn btn-white" data-next>${nxt ? 'Done · call next' : 'Done'}</button><button class="btn btn-glass" data-cl="${cur.cid}">Notes</button></div>
+      ${nxt ? `<p style="margin-top:12px;font-size:.85rem">Next up: <b>${nxt}</b></p>` : ''}</div>`;
+  }
+  return `<div class="chair free"><small>Your chair</small><h2>Free</h2><p>${nxt ? `Next up: <b>${nxt}</b>` : 'Nobody waiting for you right now.'}</p>
+    <div class="acts"><button class="btn btn-white" data-next ${nxt ? '' : 'disabled style="opacity:.5"'}>Call next client</button></div></div>`;
+}
+
+function wireChair() {
+  $('[data-next]')?.addEventListener('click', () => {
+    const r = callNext(me.id);
+    navigator.userActivation?.hasBeenActive && navigator.vibrate?.(30);
+    if (r) toast(r.kind === 'walkin' ? `${r.token} called to your chair. It's on the TV.` : `${shortName(r.name)} is in your chair`);
+    else { finishCurrent(me.id); toast('Cut finished. Chair is free.'); }
+  });
+  $$('[data-cl]').forEach(b => b.onclick = () => client(b.dataset.cl));
+}
+
+function timeline(items, now) {
+  if (!items.length) return '<div class="empty">Nothing booked yet.</div>';
+  let html = '', placed = now === null;
+  for (const x of items) {
+    if (!placed && x.time > now && x.status !== 'done') { html += `<div class="now-line">Now · ${hhmm(now)}</div>`; placed = true; }
+    const tag = x.kind === 'walkin' ? '<span class="tag wk">walk-in</span>' : x.source === 'phone' ? '<span class="tag ph">phoned</span>' : '<span class="tag bk">booked</span>';
+    const svc = serviceById(x.serviceId);
+    const sub = x.status === 'noshow' ? 'No-show' : x.status === 'chair' ? 'In your chair now' : `${svc.name} · ${svc.mins} min`;
+    html += `<div class="row ${x.status} ${x.isNew ? 'new' : ''}" data-id="${x.id}" data-kind="${x.kind}" data-cid="${x.cid}"><div class="bgR">✓ Done</div><div class="bgL">No-show ✕</div>
+      <div class="in"><span class="t">${hhmm(x.time)}</span><span class="n"><b>${esc(x.name)}</b><small>${sub}</small></span>${tag}</div></div>`;
+  }
+  if (!placed) html += `<div class="now-line">Now · ${hhmm(now)}</div>`;
+  return html;
+}
+
+function wireRows() {
+  $$('#list .row').forEach(row => {
+    const inner = $('.in', row);
+    const id = row.dataset.id, kind = row.dataset.kind;
+    const can = row.classList.contains('booked') || row.classList.contains('chair');
+    let x0 = null, dx = 0, moved = false;
+    inner.addEventListener('pointerdown', e => { x0 = e.clientX; dx = 0; moved = false; inner.classList.add('drag'); });
+    inner.addEventListener('pointermove', e => {
+      if (x0 === null || !can) return;
+      dx = e.clientX - x0; if (Math.abs(dx) > 8) { moved = true; inner.setPointerCapture?.(e.pointerId); }
+      if (kind === 'walkin' && dx < 0) dx = 0;
+      if (row.classList.contains('chair') && dx < 0) dx = 0;
+      inner.style.transform = `translateX(${Math.max(-140, Math.min(140, dx))}px)`;
+    });
+    const end = () => {
+      if (x0 === null) return; x0 = null; inner.classList.remove('drag');
+      if (dx > 100) { inner.style.transform = 'translateX(110%)'; navigator.userActivation?.hasBeenActive && navigator.vibrate?.(25); setTimeout(() => act(id, kind, 'done'), 250); }
+      else if (dx < -100) { inner.style.transform = 'translateX(-110%)'; navigator.userActivation?.hasBeenActive && navigator.vibrate?.([20, 40, 20]); setTimeout(() => act(id, kind, 'noshow'), 250); }
+      else { inner.style.transform = ''; if (!moved) client(row.dataset.cid, id); }
+    };
+    inner.addEventListener('pointerup', end); inner.addEventListener('pointercancel', () => { x0 = null; inner.style.transform = ''; inner.classList.remove('drag'); });
+  });
+}
+
+function act(id, kind, what) {
+  const st = load();
+  if (kind === 'walkin') { finishCurrent(me.id); return toast('Done. Chair is free.'); }
+  const bk = st.bookings.find(x => x.id === id);
+  if (what === 'done') { if (bk.status === 'chair') finishCurrent(me.id); else setBooking(id, { status: 'done' }); toast(`${shortName(bk.name)} marked done`); }
+  else { setBooking(id, { status: 'noshow' }); toast(`${shortName(bk.name)} marked no-show. Their slot is open again.`); }
+}
+
+/* ---------- client sheet ---------- */
+function followLink(c) {
+  const link = new URL(`barbers/${me.id}.html`, ROOT).href;
+  const msg = `Hi ${c.name.split(' ')[0]}, it's ${me.name} from Moroccan Barber at Jackal Creek. It's been about ${Math.round(c.since / 7)} weeks since your last cut. Want me to keep a chair for you this week? You can pick a time here: ${link}`;
+  const p = intlPhone(c.phone);
+  return `https://wa.me/${p}?text=${encodeURIComponent(msg)}`;
+}
+
+function client(cid, bookingId) {
+  const st = load();
+  const h = clientHistory(st, cid);
+  const c = st.clients.find(x => x.cid === cid) || { cid, name: (st.bookings.find(x => x.cid === cid) || st.queue.find(x => x.cid === cid))?.name || 'Client', cadence: 21 };
+  const bk = bookingId ? st.bookings.find(x => x.id === bookingId) : null;
+  const since = h[0] ? Math.round((new Date(clock().date) - new Date(h[0].date)) / 864e5) : null;
+  const spend = h.reduce((a, x) => a + serviceById(x.serviceId).price, 0);
+  $('#sheetBody').innerHTML = `<div class="cl-h"><span class="av">${esc(c.name[0])}</span><div><b>${esc(c.name)}</b><small>${c.barberId === me.id ? 'Your regular' : c.barberId ? `Usually sits with ${barberById(c.barberId).name}` : 'New client'}${c.phone ? ' · ' + esc(c.phone) : ''}</small></div></div>
+    <div class="kv"><div><b>${h.length}</b><span>visits</span></div><div><b>${since === null ? 'new' : since + 'd'}</b><span>since last cut</span></div><div><b>R${spend}</b><span>spent (8 wks)</span></div></div>
+    ${bk ? `<div class="banner" style="margin:0 0 6px">${dayLabel(bk.date)} ${hhmm(bk.time)} · ${serviceById(bk.serviceId).name} · code <b>${bk.code}</b></div>` : ''}
+    <label class="lbl" for="note">Your notes</label>
+    <textarea class="note" id="note" placeholder="How they like it: guard numbers, line-up, anything to remember…">${esc(st.notes[cid] || '')}</textarea>
+    ${h.length ? `<span class="lbl">Recent cuts</span><ul class="hist">${h.slice(0, 5).map(x => `<li>${serviceById(x.serviceId).name}<span>${dayLabel(x.date)} · ${barberById(x.barberId).name}</span></li>`).join('')}</ul>` : ''}
+    <div class="acts">
+      <a class="btn btn-wa" href="https://wa.me/${intlPhone(c.phone)}?text=${encodeURIComponent(`Hi ${c.name.split(' ')[0]}, it's ${me.name} from Moroccan Barber.`)}" target="_blank" rel="noopener">${ICON.wa} WhatsApp</a>
+      ${bk && bk.status === 'booked' ? `<button class="btn btn-ghost" data-ns>No-show</button>` : `<button class="btn btn-ghost" data-x>Close</button>`}
+    </div>`;
+  const note = $('#note'); let t;
+  note.oninput = () => { clearTimeout(t); t = setTimeout(() => { saveNote(cid, note.value); }, 500); };
+  $('[data-ns]')?.addEventListener('click', () => { setBooking(bk.id, { status: 'noshow' }); closeSheet(); toast('Marked no-show'); });
+  $$('#sheet [data-x]').forEach(x => x.onclick = closeSheet);
+  $('#sheet').classList.add('on');
+}
+function closeSheet() { $('#sheet').classList.remove('on'); }
+$('#sheet .scrim').onclick = () => $('#sheet').classList.remove('on');
+
+/* ---------- new booking alert ---------- */
+function ding() {
+  if (!audio) return;
+  audio.resume?.();
+  const notes = [[987.77, 0], [1318.5, .16], [987.77, .5], [1318.5, .66]];
+  notes.forEach(([f, d]) => { const o = audio.createOscillator(), g = audio.createGain(); o.type = 'triangle'; o.frequency.value = f; const t = audio.currentTime + d; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.3, t + .01); g.gain.exponentialRampToValueAtTime(.001, t + .45); o.connect(g).connect(audio.destination); o.start(t); o.stop(t + .5); });
+}
+function checkNew() {
+  if (!me) return;
+  const st = load();
+  const fresh = st.bookings.filter(x => x.barberId === me.id && !seenBookings.has(x.id));
+  fresh.forEach(x => seenBookings.add(x.id));
+  const bk = fresh.sort((a, z) => z.createdAt - a.createdAt)[0];
+  if (!bk) return;
+  const svc = serviceById(bk.serviceId);
+  $('#alert').innerHTML = `<div class="ring"><svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg></div>
+    <small>New booking</small><h2>${esc(bk.name)}</h2><p>wants your chair</p>
+    <div class="card"><div><span>When</span><b>${dayLabel(bk.date)} · ${hhmm(bk.time)}</b></div><div><span>For</span><b>${svc.name}</b></div><div><span>Price</span><b>${priceLabel(svc)}</b></div><div><span>Code</span><b>${bk.code}</b></div></div>
+    <div><button class="btn btn-red" id="gotIt">Got it</button></div>`;
+  $('#alert').classList.add('on');
+  ding(); navigator.userActivation?.hasBeenActive && navigator.vibrate?.([300, 120, 300, 120, 300]);
+  $('#gotIt').onclick = () => { $('#alert').classList.remove('on'); day = bk.date; tab = 'today'; paint(); const r = document.querySelector(`.row[data-id="${bk.id}"]`); r?.classList.add('new'); r?.scrollIntoView({ block: 'center', behavior: 'smooth' }); };
+}
+
+subscribe(m => {
+  if (!me) return;
+  if (m.type === 'booking' && m.barberId === me.id) checkNew();
+  if (m.type === 'queue' && (m.barberId === me.id || m.barberId === 'any')) toast(m.barberId === 'any' ? 'New walk-in for anyone joined the queue' : `New walk-in asked for you`);
+  if ($('#sheet').classList.contains('on') && document.activeElement?.id === 'note') return;
+  paint();
+});
+setInterval(() => { if (!$('#sheet').classList.contains('on')) paint(); }, 30000);
+addEventListener('storage', () => checkNew());
+
+if (me) shell(); else login();
+</script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "name": "Moroccan Barber · Chair",
+  "short_name": "Chair",
+  "description": "Bookings, walk-ins and regulars for the Moroccan Barber team.",
+  "start_url": "app.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0E0807",
+  "theme_color": "#0E0807",
+  "icons": [
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

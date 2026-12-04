@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 206" role="img" aria-label="Moroccan Barber badge">
+  <!-- Redrawn from the shopfront sign for the demo. Swap for the original artwork once supplied. -->
+  <defs>
+    <path id="st" d="M0,-5 1.18,-1.62 4.76,-1.55 1.9,0.62 2.94,4.05 0,2 -2.94,4.05 -1.9,0.62 -4.76,-1.55 -1.18,-1.62Z"/>
+  </defs>
+  <!-- ring -->
+  <circle cx="100" cy="112" r="84" fill="#fff"/>
+  <circle cx="100" cy="112" r="80" fill="#111"/>
+  <circle cx="100" cy="112" r="61" fill="#fff"/>
+  <g fill="#fff">
+    <use href="#st" x="35" y="84"/><use href="#st" x="29" y="110"/><use href="#st" x="33" y="134"/>
+    <use href="#st" x="165" y="84"/><use href="#st" x="171" y="110"/><use href="#st" x="167" y="134"/>
+  </g>
+  <!-- hair -->
+  <path d="M64,98 C56,72 60,40 84,24 C100,14 128,16 143,31 C155,43 154,61 148,73 C150,83 147,91 143,98 C137,86 123,80 106,82 C91,80 77,84 69,98 Z"
+        fill="#111" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>
+  <g fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round">
+    <path d="M68,76 C64,54 74,34 98,26"/>
+    <path d="M78,84 C74,60 90,38 122,32"/>
+    <path d="M92,81 C92,62 108,46 140,44"/>
+    <path d="M108,81 C112,68 128,60 149,62"/>
+  </g>
+  <!-- sunglasses -->
+  <g fill="#111">
+    <rect x="61" y="96" width="78" height="4.5" rx="2"/>
+    <path d="M64,99 H95 Q97,99 96.6,102 L95,111 Q94,118 86,118 H75 Q66,118 65,111 L63.4,102 Q63,99 64,99Z"/>
+    <path d="M105,99 H136 Q137,99 136.6,102 L135,111 Q134,118 125,118 H114 Q106,118 105,111 L103.4,102 Q103,99 105,99Z"/>
+  </g>
+  <!-- beard -->
+  <g fill="#111">
+    <path d="M80,134 C87,124 96,126 100,130 C104,126 113,124 120,134 C113,131 106,133 100,135.5 C94,133 87,131 80,134Z"/>
+    <path d="M91,142 Q100,138.5 109,142 L107,155 Q100,164 93,155Z"/>
+    <path d="M63,116 H68 C70,131 77,144 89,151 L87,156 C73,148 63,133 63,116Z"/>
+    <path d="M137,116 H132 C130,131 123,144 111,151 L113,156 C127,148 137,133 137,116Z"/>
+  </g>
+  <!-- crossed scissors -->
+  <g stroke-linecap="round">
+    <path d="M138,158 L34,200 M62,158 L166,200" stroke="#fff" stroke-width="12"/>
+    <path d="M138,158 L34,200 M62,158 L166,200" stroke="#111" stroke-width="6.5"/>
+    <ellipse cx="50" cy="148" rx="15" ry="9.5" transform="rotate(-18 50 148)" fill="#fff" stroke="#111" stroke-width="5.5"/>
+    <ellipse cx="150" cy="148" rx="15" ry="9.5" transform="rotate(18 150 148)" fill="#fff" stroke="#111" stroke-width="5.5"/>
+    <circle cx="100" cy="177.5" r="3" fill="#fff"/>
+  </g>
+</svg>
