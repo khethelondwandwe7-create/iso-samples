@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Trade with us · Vendor applications · Prison Break Market</title>
+<meta name="theme-color" content="#0d0d0b">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;800;900&family=Big+Shoulders+Stencil+Display:wght@700;800;900&family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+<style>
+  .fit-grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: var(--gap); align-items: center; }
+  .fit-opts { display: grid; gap: 10px; margin-top: 40px; }
+  .fit-opts button { display: flex; justify-content: space-between; align-items: center; padding: 20px 24px; border-radius: 16px; border: 1px solid var(--line-d); font-weight: 600; font-size: 17px; text-align: left; transition: .3s; }
+  .fit-opts button:hover { border-color: var(--paper); }
+  .fit-opts button[aria-pressed='true'] { background: var(--signal); color: var(--signal-ink); border-color: var(--signal); }
+  .fit-opts button span { font: 800 15px var(--f-stencil); opacity: .6; }
+  .fit-card { position: relative; border-radius: var(--r-lg); overflow: hidden; min-height: 600px; display: flex; align-items: flex-end; color: var(--paper); }
+  .fit-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .fit-card::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 25%, rgba(0,0,0,.9)); }
+  .fit-card-in { position: relative; z-index: 2; padding: clamp(30px, 3.6vw, 54px); }
+  .fit-card .no { font: 900 120px/.8 var(--f-stencil); color: transparent; -webkit-text-stroke: 2px var(--signal); }
+  .fit-card h3 { font: 800 clamp(40px, 4vw, 64px)/.95 var(--f-display); text-transform: uppercase; margin: 16px 0 14px; }
+  .fit-card p { margin: 0 0 26px; color: #ddd7cb; max-width: 520px; }
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(22px, 2.4vw, 36px); counter-reset: s; }
+  .step { border-top: 2px solid var(--ink); padding-top: 30px; }
+  .step b { display: block; font: 900 64px/1 var(--f-stencil); color: var(--signal); margin-bottom: 20px; }
+  .step h3 { font: 800 28px/1 var(--f-display); text-transform: uppercase; margin: 0 0 12px; }
+  .step p { margin: 0; color: var(--muted); font-size: 16px; }
+  /* wizard */
+  .wiz { max-width: 1000px; margin: 0 auto; }
+  .prog { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 50px; }
+  .prog div { font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted-d); }
+  .prog div::before { content: ''; display: block; height: 4px; border-radius: 99px; background: var(--coal-3); margin-bottom: 14px; transition: background .5s; }
+  .prog div.on { color: var(--paper); }
+  .prog div.on::before { background: var(--signal); }
+  .panel { display: none; }
+  .panel.on { display: grid; }
+  .wiz-nav { display: flex; justify-content: space-between; gap: 14px; margin-top: 44px; }
+  .days { display: flex; flex-wrap: wrap; gap: 10px; }
+  .days .choice span { padding: 14px 22px; }
+  .review { display: grid; gap: 0; border-top: 1px solid var(--line-d); }
+  .review div { display: grid; grid-template-columns: 200px 1fr; gap: 20px; padding: 18px 0; border-bottom: 1px solid var(--line-d); }
+  .review dt { font-size: 12.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted-d); }
+  .review dd { margin: 0; }
+  .err { color: var(--signal); font-size: 14px; margin-top: 14px; min-height: 20px; }
+  .done-big { text-align: center; padding: 40px 0; }
+  .done-big .stamp { display: inline-block; font: 900 clamp(60px, 8vw, 120px)/1 var(--f-stencil); color: var(--signal); border: 6px solid var(--signal); padding: 10px 34px; border-radius: 14px; transform: rotate(-6deg); margin-bottom: 40px; }
+  @media (max-width: 1000px) { .fit-grid { grid-template-columns: 1fr; } .steps { grid-template-columns: 1fr 1fr; } .fit-card { min-height: 480px; } }
+  @media (max-width: 640px) { .steps { grid-template-columns: 1fr; } .review div { grid-template-columns: 1fr; gap: 4px; } }
+</style>
+</head>
+<body>
+
+<section class="phero">
+  <div class="phero-bg" data-parallax style="background-image:url('https://images.unsplash.com/photo-1452860606245-08befc0ff44b?w=2000&q=70&auto=format&fit=crop')"></div>
+  <div class="wrap">
+    <nav class="crumbs"><a href="index.html">Home</a><span>Trade with us</span></nav>
+    <p class="eyebrow">For makers, cooks &amp; creators</p>
+    <h1 class="display" data-split>Bring your <em>craft</em></h1>
+    <p class="lede">Joburg's best craft market is always looking for makers who work in front of their customers, cooks with something to say, and experiences people come back for.</p>
+    <div class="btn-row" style="margin-top:44px"><a class="btn btn-signal" href="#apply">Start your application</a><a class="btn btn-ghost" href="#fit">Which shed suits me?</a></div>
+  </div>
+</section>
+
+<section class="sec dark" style="padding-top:60px">
+  <div class="wrap">
+    <div class="nums">
+      <div class="num" data-reveal><b><span data-count="5">0</span></b><span>Trading days a week, Wednesday to Sunday</span></div>
+      <div class="num" data-reveal><b><span data-count="11">0</span></b><span>Sheds pulling different crowds onto one site</span></div>
+      <div class="num" data-reveal><b><span data-count="100">0</span><sup>%</sup></b><span>Cashless. Every sale goes through on card</span></div>
+      <div class="num" data-reveal><b><span data-count="3">0</span><sup>×</sup></b><span>Voted Best Craft Market in Joburg</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec light">
+  <div class="wrap">
+    <div class="sec-head"><div><p class="eyebrow" data-reveal>Why trade here</p><h2 class="h2" data-split>More than<br>a <em>stall</em></h2></div><p class="lede muted" data-reveal>Prison Break was built for traders who make and teach. Here's what you get with a spot.</p></div>
+    <div class="cards-3" id="why"></div>
+  </div>
+</section>
+
+<section class="sec dark" id="fit">
+  <div class="wrap fit-grid">
+    <div>
+      <p class="eyebrow" data-reveal>Find your shed</p>
+      <h2 class="h2" data-split>What do<br>you <em>do?</em></h2>
+      <div class="fit-opts" id="fit-opts" data-reveal></div>
+    </div>
+    <div class="fit-card" id="fit-card" data-reveal></div>
+  </div>
+</section>
+
+<section class="sec light">
+  <div class="wrap">
+    <div class="sec-head"><div><p class="eyebrow" data-reveal>How it works</p><h2 class="h2" data-split>From form<br>to <em>first sale</em></h2></div></div>
+    <div class="steps">
+      <div class="step" data-reveal><b>01</b><h3>Apply</h3><p>Tell us about your business in five minutes, right here.</p></div>
+      <div class="step" data-reveal><b>02</b><h3>We chat</h3><p>The management office reviews your application and calls you about fit, fees and availability.</p></div>
+      <div class="step" data-reveal><b>03</b><h3>See the space</h3><p>Visit the market, see the shed and choose your spot.</p></div>
+      <div class="step" data-reveal><b>04</b><h3>Open up</h3><p>Move in, get your own page in the directory, and meet the crowds.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec coal" id="apply">
+  <div class="wrap">
+    <div class="sec-head"><div><p class="eyebrow" data-reveal>Application</p><h2 class="h2" data-split>Apply to <em>trade</em></h2></div><p class="lede muted" data-reveal>Fees and availability depend on the shed and your days, and are shared once the team has reviewed your application.</p></div>
+    <div class="wiz" data-reveal>
+      <div class="prog"><div class="on">01 · Your business</div><div>02 · What you do</div><div>03 · Review</div></div>
+      <form id="wiz" novalidate>
+        <div class="panel form-grid on" data-step="0">
+          <div class="field"><label for="a-biz">Business name</label><input id="a-biz" name="Business" required></div>
+          <div class="field"><label for="a-name">Your name</label><input id="a-name" name="Contact" required autocomplete="name"></div>
+          <div class="field"><label for="a-email">Email</label><input id="a-email" name="Email" type="email" required autocomplete="email"></div>
+          <div class="field"><label for="a-phone">Phone / WhatsApp</label><input id="a-phone" name="Phone" type="tel" required autocomplete="tel"></div>
+          <div class="field full"><label for="a-link">Instagram or website</label><input id="a-link" name="Link" placeholder="@yourbusiness"></div>
+        </div>
+        <div class="panel form-grid" data-step="1">
+          <div class="field full"><label>Category</label><div class="choice-grid" id="a-cat"></div></div>
+          <div class="field full"><label for="a-desc">What do you make or sell?</label><textarea id="a-desc" name="Description" required placeholder="Tell us what makes it special, and whether you make it on site or run classes."></textarea></div>
+          <div class="field"><label for="a-shed">Preferred shed</label><select id="a-shed" name="Shed"></select></div>
+          <div class="field"><label for="a-power">Power &amp; water</label><select id="a-power" name="Services"><option>Standard plug points</option><option>Heavy power (kitchen / kiln / equipment)</option><option>Power + water (food prep)</option><option>Not needed</option></select></div>
+          <div class="field full"><label>Days you can trade</label><div class="days" id="a-days"></div></div>
+        </div>
+        <div class="panel" data-step="2"><dl class="review" id="review"></dl></div>
+        <p class="err" id="err" role="alert"></p>
+        <div class="wiz-nav"><button type="button" class="btn btn-ghost" id="back" style="visibility:hidden">Back</button><button class="btn btn-signal" id="next">Continue <svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/site.js"></script>
+<script>
+document.addEventListener('pb:ready', () => {
+  const { $, $$, esc, pad, shedById, reduce, DAYS } = PBUI;
+  const { sheds, img } = PB;
+  const ic = (d) => `<div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${d}</svg></div>`;
+  const why = [
+    ['<path d="M3 21h18M5 21V10l7-6 7 6v11M9 21v-6h6v6"/>', 'Footfall, five days', 'Eleven sheds pull families, foodies, date nights and corporate groups onto one site, Wednesday to Sunday.'],
+    ['<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/>', 'Cashless by design', 'Every customer pays by card, so there are no cash floats to manage and no sales lost to an empty wallet.'],
+    ['<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>', 'Backup power', 'The market runs its own generator, so load-shedding doesn\'t shut your till or your kitchen.'],
+    ['<path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/>', 'An award-winning name', 'Best Craft Market in Joburg three years running, and runner-up Best Place for Out-of-Towners.'],
+    ['<path d="M4 19V5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2zm0 0a2 2 0 0 0 2 2h12"/>', 'Your own page', 'Every trader gets a listing in the directory with photos, trading days and a direct line to you.'],
+    ['<path d="M7 11V7a5 5 0 0 1 10 0v4M5 11h14v10H5z"/>', 'Make and teach', 'The whole market is built around crafters who work in front of customers and run classes. Workshops sell.'],
+  ];
+  $('#why').innerHTML = why.map(([d, h, p]) => `<div class="icard" data-reveal>${ic(d)}<h3>${h}</h3><p>${p}</p></div>`).join('');
+
+  const fits = [
+    ['Handmade goods', 'crafters-shed', 'The heart of the market: makers who work in front of their customers. Bring your tools, not just your stock.'],
+    ['Classes & workshops', 'crafters-shed', 'Tufting, fluid art, jewellery and slime already sell out here. If you can teach it, people will book it.'],
+    ['Gourmet & pantry', 'harvest-pantry', 'Dairy, bakery, produce, sauces and deli. The Pantry is where most visits start, with daytime trading Wednesday to Sunday.'],
+    ['Street food', 'yard-eatery', 'Kitchens around the deck and bar, trading Thursday to Sunday until 9pm, with families parked at the playground.'],
+    ['Bar & drinks', 'pour-house', 'Distillery, wine and craft drinks. Talk to us about pop-ups, tastings and collaborations.'],
+    ['Events & experiences', 'san-quentin', 'Promoters, performers and festival organisers: the barn holds up to 500. Artists can send us their links.'],
+  ];
+  $('#fit-opts').innerHTML = fits.map(([l, s], i) => `<button type="button" data-i="${i}" aria-pressed="${i === 0}">${l}<span>SHED ${pad(shedById[s].no)}</span></button>`).join('');
+  function showFit(i) {
+    const [l, sid, p] = fits[i], s = shedById[sid];
+    $$('#fit-opts button').forEach((b) => b.setAttribute('aria-pressed', +b.dataset.i === i));
+    $('#fit-card').innerHTML = `<img src="${img(s.img, 1200)}" alt=""><div class="fit-card-in"><div class="no">${pad(s.no)}</div><h3>${esc(s.name)}</h3><p>${esc(p)}</p><div class="btn-row"><a class="btn btn-signal btn-sm" href="#apply" data-shed="${sid}">Apply for this shed</a><a class="btn btn-ghost btn-sm" href="shed.html?s=${sid}">See the shed</a></div></div>`;
+    $('#fit-card [data-shed]').addEventListener('click', () => { $('#a-shed').value = sid; });
+    if (window.gsap && !reduce) gsap.from('#fit-card > *', { opacity: 0, duration: .6, y: 14, stagger: .06 });
+  }
+  $$('#fit-opts button').forEach((b) => b.addEventListener('click', () => showFit(+b.dataset.i)));
+  showFit(0);
+
+  /* wizard */
+  const catOpts = ['Handmade goods', 'Workshop / classes', 'Food', 'Drinks', 'Pantry & produce', 'Kids & play', 'Wellness', 'Other'];
+  $('#a-cat').innerHTML = catOpts.map((c, i) => `<label class="choice"><input type="radio" name="Category" value="${c}" ${i === 0 ? 'checked' : ''}><span>${c}</span></label>`).join('');
+  $('#a-shed').innerHTML = `<option value="">Not sure, advise me</option>` + sheds.filter((s) => s.kind !== 'venue').map((s) => `<option value="${s.id}">${pad(s.no)} · ${esc(s.name)}</option>`).join('');
+  $('#a-days').innerHTML = [3, 4, 5, 6, 0].map((d) => `<label class="choice"><input type="checkbox" name="Days" value="${DAYS[d]}" ${d === 6 || d === 0 ? 'checked' : ''}><span>${DAYS[d]}</span></label>`).join('');
+  let step = 0;
+  const panels = $$('.panel'), prog = $$('.prog div'), err = $('#err');
+  function go(n) {
+    step = n;
+    panels.forEach((p, i) => p.classList.toggle('on', i === n));
+    prog.forEach((p, i) => p.classList.toggle('on', i <= n));
+    $('#back').style.visibility = n ? 'visible' : 'hidden';
+    $('#next').firstChild.textContent = n === 2 ? 'Submit application ' : 'Continue ';
+    err.textContent = '';
+    if (n === 2) {
+      const f = new FormData($('#wiz'));
+      const rows = [['Business', f.get('Business')], ['Contact', f.get('Contact')], ['Email', f.get('Email')], ['Phone', f.get('Phone')], ['Link', f.get('Link') || '—'], ['Category', f.get('Category')], ['What you do', f.get('Description')], ['Preferred shed', f.get('Shed') ? shedById[f.get('Shed')].name : 'Advise me'], ['Services', f.get('Services')], ['Days', f.getAll('Days').join(', ') || '—']];
+      $('#review').innerHTML = rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('');
+    }
+    if (window.gsap && !reduce) gsap.from(panels[n], { opacity: 0, x: 30, duration: .5, ease: 'power3.out' });
+    document.querySelector('#apply').scrollIntoView({ behavior: 'smooth' });
+  }
+  $('#back').addEventListener('click', () => go(step - 1));
+  $('#wiz').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const bad = $$('[required]', panels[step]).find((i) => !i.checkValidity());
+    if (bad) { err.textContent = 'Please fill in ' + bad.closest('.field').querySelector('label').textContent.toLowerCase() + '.'; bad.focus(); return; }
+    if (step < 2) return go(step + 1);
+    const biz = new FormData($('#wiz')).get('Business');
+    $('.wiz').innerHTML = `<div class="done-big"><div class="stamp">RECEIVED</div><h3 class="h3">Thanks, ${esc(biz)}</h3><p class="lede muted" style="margin:24px auto 0">The management office (Tuesday to Saturday, 9am to 3pm) will review your application and be in touch about fit, fees and availability.</p><p class="notice" style="max-width:520px;margin:30px auto 0;text-align:left">Concept demo: on the live site this goes straight to the market's trader inbox.</p></div>`;
+    if (window.gsap && !reduce) gsap.from('.stamp', { scale: 2.4, opacity: 0, rotate: 10, duration: .7, ease: 'back.out(2)' });
+  });
+});
+</script>
+</body>
+</html>

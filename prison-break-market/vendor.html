@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Vendor · Prison Break Market</title>
+<meta name="theme-color" content="#0d0d0b">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;800;900&family=Big+Shoulders+Stencil+Display:wght@700;800;900&family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+<style>
+  .vhero { background: var(--ink); color: var(--paper); padding: calc(88px + 60px) 0 clamp(80px, 9vw, 130px); }
+  .vhero-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: var(--gap); align-items: center; }
+  .vhero-img { position: relative; border-radius: var(--r-lg); overflow: hidden; aspect-ratio: 4/4.4; background: var(--coal); }
+  .vhero-img img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.12); }
+  .vhero-img .ph span { font-size: clamp(140px, 18vw, 260px); }
+  .vhero-img .tag-shed { font-size: 16px; padding: 10px 14px; left: 22px; top: 22px; }
+  .vhero h1 { font-size: clamp(56px, 7.4vw, 124px); margin: 0 0 28px; }
+  .vhero .lede { color: #ddd8cc; margin: 0 0 30px; }
+  .vstate { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: 15px; margin-bottom: 26px; padding: 10px 18px; border-radius: 999px; border: 1px solid var(--line-d); }
+  .vfacts { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line-d); margin-top: 46px; }
+  .vfacts div { padding: 24px 20px 0 0; }
+  .vfacts div + div { padding-left: 22px; border-left: 1px solid var(--line-d); }
+  .vfacts small { display: block; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--muted-d); margin-bottom: 6px; }
+  .vfacts b { font-weight: 600; font-size: 16px; }
+  .when { display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; }
+  .day { border: 1px solid var(--line); background: #fff; border-radius: 18px; padding: 24px 18px; min-height: 150px; display: flex; flex-direction: column; gap: 6px; }
+  .day b { font: 800 30px/1 var(--f-display); text-transform: uppercase; }
+  .day span { font-size: 14px; color: var(--muted); margin-top: auto; }
+  .day.on { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .day.on span { color: var(--paper); }
+  .day.today { outline: 2px solid var(--signal); outline-offset: 3px; }
+  .day.today::before { content: 'Today'; font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--signal); }
+  .claim { display: grid; grid-template-columns: auto 1fr auto; gap: 30px; align-items: center; background: var(--concrete); border-radius: var(--r-lg); padding: clamp(30px, 3.4vw, 50px); margin-top: 90px; }
+  .claim .ic { width: 64px; height: 64px; border-radius: 18px; background: var(--ink); color: var(--signal); display: grid; place-items: center; }
+  .claim h3 { font: 800 30px/1 var(--f-display); text-transform: uppercase; margin: 0 0 6px; }
+  .claim p { margin: 0; color: var(--muted); }
+  .where { display: grid; grid-template-columns: .8fr 1.2fr; gap: var(--gap); align-items: center; }
+  @media (max-width: 900px) { .vhero-grid, .where, .claim { grid-template-columns: 1fr; } .when { grid-template-columns: repeat(4, 1fr); } .vfacts { grid-template-columns: 1fr; } .vfacts div + div { border-left: 0; padding-left: 0; } }
+</style>
+</head>
+<body>
+<main id="page"></main>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/site.js"></script>
+<script>
+document.addEventListener('pb:ready', () => {
+  const { $, $$, nowSA, status, fmtH, esc, pad, vendorCard, mountPlan, DAY3, telHref, waHref, shedById, initials, reduce } = PBUI;
+  const { vendors, cats, img, market } = PB;
+  const v = vendors.find((x) => x.id === new URLSearchParams(location.search).get('v')) || vendors.find((x) => x.id === 'coco-craft-studio');
+  const s = shedById[v.shed], st = status(s), t = nowSA();
+  document.title = `${v.name} · ${s.name} · Prison Break Market`;
+  const arrow = '<svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
+  const btns = [];
+  if (v.phone && v.waOnly) btns.push(`<a class="btn btn-signal" href="${waHref(v.phone, `Hi ${v.name}, I found you on the Prison Break Market site.`)}" target="_blank" rel="noopener">WhatsApp ${esc(v.phone)}</a>`);
+  else if (v.phone) btns.push(`<a class="btn btn-signal" href="${telHref(v.phone)}">Call ${esc(v.phone)}</a>`);
+  if (v.site) btns.push(`<a class="btn btn-ghost" href="${v.site}" target="_blank" rel="noopener">Website ↗</a>`);
+  if (v.ig) btns.push(`<a class="btn btn-ghost" href="https://www.instagram.com/${v.ig}/" target="_blank" rel="noopener">Instagram ↗</a>`);
+  if (v.email) btns.push(`<a class="btn btn-ghost" href="mailto:${v.email}">Email</a>`);
+  if (!btns.length) btns.push(`<a class="btn btn-signal" href="shed.html?s=${s.id}">Find them in Shed ${pad(s.no)} ${arrow}</a>`);
+  btns.push(`<button class="btn btn-ghost" id="share">Share</button>`);
+  const today = s.hours && s.hours[t.day];
+  const order = [2, 3, 4, 5, 6, 0, 1];
+  const same = vendors.filter((x) => x.shed === v.shed && x.id !== v.id);
+  const alike = vendors.filter((x) => x.shed !== v.shed && x.cats.some((c) => v.cats.includes(c)));
+  const pick = (arr, n) => arr.slice().sort((a, b) => ((a.id.length * 7 + v.id.length) % 5) - ((b.id.length * 7 + v.id.length) % 5)).slice(0, n);
+
+  $('#page').innerHTML = `
+  <section class="vhero">
+    <div class="wrap">
+      <nav class="crumbs"><a href="index.html">Home</a><span><a href="directory.html">Directory</a></span><span><a href="shed.html?s=${s.id}">${esc(s.short)}</a></span><span>${esc(v.name)}</span></nav>
+      <div class="vhero-grid">
+        <div class="vhero-img">${v.img ? `<img id="vimg" src="${img(v.img, 1400)}" alt="${esc(v.name)}">` : `<div class="ph"><span>${esc(initials(v.name))}</span></div>`}<span class="tag-shed">Shed ${pad(s.no)} · ${esc(s.short)}</span></div>
+        <div>
+          <div class="vstate"><span class="dot dot-${st.state}"></span>${esc(st.label)}</div>
+          <h1 class="display" data-split>${esc(v.name)}</h1>
+          <p class="lede">${esc(v.blurb)}</p>
+          <div class="chips" style="margin-bottom:36px">${v.cats.map((c) => `<a class="chip" href="directory.html?cat=${c}">${esc(cats[c])}</a>`).join('')}${v.booking ? '<span class="chip" style="background:var(--signal);color:var(--signal-ink)">Booking recommended</span>' : ''}</div>
+          <div class="btn-row">${btns.join('')}</div>
+          <div class="vfacts">
+            <div><small>Where</small><b>Shed ${pad(s.no)}, ${esc(s.short)}</b></div>
+            <div><small>Today</small><b>${today ? fmtH(today[0]) + ' – ' + fmtH(today[1]) : s.hours ? 'Closed today' : esc(s.hoursText)}</b></div>
+            <div><small>Payment</small><b>Card only · cashless</b></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec light">
+    <div class="wrap">
+      <div class="sec-head"><div><p class="eyebrow" data-reveal>When to find them</p><h2 class="h2" data-split>Trading <em>days</em></h2></div><p class="lede muted" data-reveal>${esc(v.name)} trades during ${esc(s.name)} hours.${s.hoursNote ? ' ' + esc(s.hoursNote) + '.' : ''}</p></div>
+      ${s.hours ? `<div class="when" data-reveal>${order.map((d) => { const h = s.hours[d]; return `<div class="day ${h ? 'on' : ''} ${d === t.day ? 'today' : ''}"><b>${DAY3[d]}</b><span>${h ? fmtH(h[0]) + ' – ' + fmtH(h[1]) : 'Closed'}</span></div>`; }).join('')}</div>` : `<p class="lede">${esc(s.hoursText)}. Call the office on <a class="link" href="${market.phoneHref}">${market.phone}</a>.</p>`}
+      <div class="claim" data-reveal>
+        <div class="ic"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M4 20h4L19 9l-4-4L4 16v4zM14 6l4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></div>
+        <div><h3>Is this your business?</h3><p>Send the market office your photos, menu, specials and contact details and we'll keep this page fresh.</p></div>
+        <a class="btn btn-ink btn-sm" href="mailto:${market.email}?subject=${encodeURIComponent('Update my listing: ' + v.name)}">Update this page</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec dark">
+    <div class="wrap where">
+      <div><p class="eyebrow" data-reveal>Where to find them</p><h2 class="h2" data-split>Shed <em>${pad(s.no)}</em></h2>
+        <p class="muted" data-reveal style="margin:28px 0 36px">${esc(s.name)}: ${esc(s.tag.toLowerCase())}. ${esc(market.area)}, at ${esc(market.address)}.</p>
+        <div class="btn-row" data-reveal><a class="btn btn-signal btn-sm" href="${market.maps}" target="_blank" rel="noopener">Directions ↗</a><a class="btn btn-ghost btn-sm" href="shed.html?s=${s.id}">Inside the shed</a></div></div>
+      <div class="plan-mini" id="mini" data-reveal></div>
+    </div>
+  </section>
+
+  ${same.length ? `<section class="sec concrete"><div class="wrap">
+    <div class="sec-head"><div><p class="eyebrow" data-reveal>Next door</p><h2 class="h2" data-split>Also in<br>${esc(s.short)}</h2></div><p data-reveal><a class="btn btn-ghost" href="shed.html?s=${s.id}">All ${same.length + 1} in the shed</a></p></div>
+    <div class="vgrid rel">${pick(same, 4).map((x) => vendorCard(x)).join('')}</div></div></section>` : ''}
+  ${alike.length ? `<section class="sec light"><div class="wrap">
+    <div class="sec-head"><div><p class="eyebrow" data-reveal>You might also like</p><h2 class="h2" data-split>Kindred <em>spirits</em></h2></div></div>
+    <div class="vgrid rel">${pick(alike, 4).map((x) => vendorCard(x)).join('')}</div></div></section>` : ''}`;
+
+  mountPlan($('#mini'), { highlight: s.id });
+  $$('.rel .vcard').forEach((c) => { c.setAttribute('data-reveal', ''); c.setAttribute('data-tilt', ''); });
+  if (window.gsap && !reduce && $('#vimg')) gsap.to('#vimg', { scale: 1, duration: 1.6, ease: 'power3.out' });
+  $('#share').addEventListener('click', async (e) => {
+    const data = { title: v.name + ' at Prison Break Market', url: location.href };
+    try { if (navigator.share) await navigator.share(data); else { await navigator.clipboard.writeText(location.href); e.target.textContent = 'Link copied'; } } catch {}
+  });
+});
+</script>
+</body>
+</html>

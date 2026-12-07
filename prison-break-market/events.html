@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Events & private hire · Prison Break Market</title>
+<meta name="theme-color" content="#0d0d0b">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;800;900&family=Big+Shoulders+Stencil+Display:wght@700;800;900&family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+<style>
+  .weekly { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(22px, 2.4vw, 36px); }
+  .wcard { position: relative; border-radius: var(--r); overflow: hidden; aspect-ratio: 3/4.2; color: var(--paper); display: flex; align-items: flex-end; }
+  .wcard img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
+  .wcard:hover img { transform: scale(1.06); }
+  .wcard::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 30%, rgba(0,0,0,.88)); }
+  .wcard-in { position: relative; z-index: 2; padding: 30px; }
+  .wcard .when { display: inline-block; font: 700 12px var(--f-body); letter-spacing: .16em; text-transform: uppercase; background: var(--signal); color: var(--signal-ink); padding: 7px 11px; border-radius: 8px; margin-bottom: 16px; }
+  .wcard h3 { font: 800 34px/.95 var(--f-display); text-transform: uppercase; margin: 0 0 10px; }
+  .wcard p { margin: 0; font-size: 14.5px; color: #ddd7cb; line-height: 1.55; }
+  /* venue finder */
+  .finder { display: grid; grid-template-columns: .9fr 1.1fr; gap: var(--gap); align-items: start; }
+  .guests { margin: 40px 0 10px; }
+  .guests output { display: block; font: 900 clamp(90px, 10vw, 150px)/.9 var(--f-stencil); color: var(--signal); }
+  .guests output small { font: 600 18px var(--f-body); color: var(--muted-d); margin-left: 10px; }
+  input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 6px; border-radius: 99px; background: linear-gradient(90deg, var(--signal) var(--p, 10%), var(--coal-3) var(--p, 10%)); outline: none; margin: 30px 0 12px; }
+  input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 30px; height: 30px; border-radius: 50%; background: var(--paper); border: 6px solid var(--signal); cursor: grab; }
+  input[type=range]::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; background: var(--paper); border: 6px solid var(--signal); cursor: grab; }
+  .scale { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted-d); }
+  .occ { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 40px; }
+  .venues { display: grid; gap: 20px; }
+  .venue { display: grid; grid-template-columns: 220px 1fr; gap: 0; border: 1px solid var(--line-d); border-radius: var(--r-lg); overflow: hidden; background: var(--coal-2); transition: opacity .45s, transform .45s var(--ease), border-color .4s; }
+  .venue img { width: 100%; height: 100%; object-fit: cover; min-height: 200px; }
+  .venue-b { padding: 30px 34px; display: flex; flex-direction: column; gap: 10px; }
+  .venue-b .top { display: flex; justify-content: space-between; align-items: center; gap: 14px; }
+  .venue-b h3 { font: 800 34px/1 var(--f-display); text-transform: uppercase; margin: 0; }
+  .venue-b .cap { font: 800 16px var(--f-stencil); letter-spacing: .08em; color: var(--muted-d); }
+  .venue-b p { margin: 0; color: var(--muted-d); font-size: 15px; }
+  .venue .fit { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; padding: 6px 10px; border-radius: 8px; background: var(--coal-3); color: var(--muted-d); white-space: nowrap; }
+  .venue.best { border-color: var(--signal); transform: translateX(-8px); }
+  .venue.best .fit { background: var(--signal); color: var(--signal-ink); }
+  .venue.no { opacity: .35; }
+  /* enquiry */
+  .enq { display: grid; grid-template-columns: .8fr 1.2fr; gap: var(--gap); align-items: start; }
+  .enq-card { background: #fff; border: 1px solid var(--line); border-radius: var(--r-lg); padding: clamp(30px, 3.6vw, 56px); }
+  .done-msg { text-align: center; padding: 50px 10px; }
+  .done-msg b { display: block; font: 800 46px/1 var(--f-display); text-transform: uppercase; margin-bottom: 16px; }
+  .contact-list { display: grid; gap: 18px; margin-top: 40px; }
+  .contact-list a { display: flex; flex-direction: column; padding: 22px 0; border-top: 1px solid var(--line); }
+  .contact-list small { font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
+  .contact-list b { font: 800 26px/1.2 var(--f-display); text-transform: uppercase; }
+  @media (max-width: 1100px) { .weekly { grid-template-columns: 1fr 1fr; } .finder, .enq { grid-template-columns: 1fr; } }
+  @media (max-width: 640px) { .weekly { grid-template-columns: 1fr; } .venue { grid-template-columns: 1fr; } .venue img { min-height: 180px; max-height: 200px; } }
+</style>
+</head>
+<body>
+
+<section class="phero">
+  <div class="phero-bg" data-parallax style="background-image:url('https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=2000&q=70&auto=format&fit=crop')"></div>
+  <div class="wrap">
+    <nav class="crumbs"><a href="index.html">Home</a><span>Events &amp; Hire</span></nav>
+    <p class="eyebrow">What's on · private hire · team-building</p>
+    <h1 class="display" data-split>Make it an <em>occasion</em></h1>
+    <p class="lede">Live music at the Pour House, gin masterclasses, productions in the barn, and venues for every size of celebration, from thirty friends to five hundred guests.</p>
+    <div class="btn-row" style="margin-top:44px"><a class="btn btn-signal" href="#hire">Find a venue</a><a class="btn btn-ghost" href="#enquire">Make an enquiry</a></div>
+  </div>
+</section>
+
+<section class="sec light" id="whats-on">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="eyebrow" data-reveal>Every week</p><h2 class="h2" data-split>Always<br><em>something</em> on</h2></div>
+      <p class="lede muted" data-reveal>The regulars that make a weekend at the market. One-off events, markets and shows are announced on our Instagram.</p>
+    </div>
+    <div class="weekly" id="weekly"></div>
+    <div class="btn-row" style="margin-top:60px" data-reveal><a class="btn btn-ink" href="https://www.instagram.com/prisonbreakmarket/" target="_blank" rel="noopener">Follow @prisonbreakmarket ↗</a></div>
+  </div>
+</section>
+
+<section class="sec dark" id="hire">
+  <div class="wrap finder">
+    <div>
+      <p class="eyebrow" data-reveal>Venue finder</p>
+      <h2 class="h2" data-split>How many<br><em>guests?</em></h2>
+      <div class="guests" data-reveal>
+        <output id="gout">40<small>guests</small></output>
+        <input type="range" id="guests" min="10" max="500" step="10" value="40" aria-label="Number of guests">
+        <div class="scale"><span>10</span><span>100</span><span>250</span><span>500</span></div>
+      </div>
+      <div class="occ" id="occ" data-reveal></div>
+    </div>
+    <div><div class="venues" id="venues"></div><p class="notice">San Quentin's capacities come from the market. The other ranges are a guide: the events office will confirm numbers for your date.</p></div>
+  </div>
+</section>
+
+<section class="sec concrete" id="enquire">
+  <div class="wrap enq">
+    <div>
+      <p class="eyebrow" data-reveal>Enquire</p>
+      <h2 class="h2" data-split>Let's plan<br>your <em>event</em></h2>
+      <p class="lede muted" data-reveal style="margin-top:30px">Tell us the basics and the events office will come back to you with dates, packages and a quote.</p>
+      <div class="contact-list" data-reveal>
+        <a href="tel:+27825221739"><small>Market office</small><b>+27 82 522 1739</b></a>
+        <a href="mailto:info@prisonbreak.co.za"><small>Email</small><b>info@prisonbreak.co.za</b></a>
+        <a href="tel:+27828963906"><small>Pour House & Giniversity</small><b>082 896 3906</b></a>
+      </div>
+    </div>
+    <div class="enq-card" data-reveal>
+      <form id="enq" class="form-grid">
+        <div class="field full"><label>What are you planning?</label><div class="choice-grid" id="etype"></div></div>
+        <div class="field"><label for="e-venue">Venue</label><select id="e-venue"></select></div>
+        <div class="field"><label for="e-guests">Guests</label><input id="e-guests" type="number" min="1" value="40"></div>
+        <div class="field"><label for="e-date">Preferred date</label><input id="e-date" type="date"></div>
+        <div class="field"><label for="e-name">Your name</label><input id="e-name" required autocomplete="name"></div>
+        <div class="field"><label for="e-email">Email</label><input id="e-email" type="email" required autocomplete="email"></div>
+        <div class="field"><label for="e-phone">Phone</label><input id="e-phone" type="tel" autocomplete="tel"></div>
+        <div class="field full"><label for="e-msg">Anything else?</label><textarea id="e-msg" placeholder="Catering, a theme, kids attending, budget…"></textarea></div>
+        <div class="full"><button class="btn btn-signal">Send enquiry <svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/site.js"></script>
+<script>
+document.addEventListener('pb:ready', () => {
+  const { $, $$, esc, reduce } = PBUI;
+  const { img } = PB;
+
+  const weekly = [
+    ['flight', 'Weekends', 'Live at the Pour House', 'Live entertainment on selected weekends, with the distillery bar pouring until 9pm.', 'shed.html?s=pour-house'],
+    ['cocktail', 'By booking', 'Giniversity', 'Gin-making masterclasses with The Noble Experiment on the Pour House mezzanine.', 'vendor.html?v=the-noble-experiment'],
+    ['wine', 'Weekends', 'Assisted wine tastings', 'Jozi Uncorked takes you through a boutique flight of local wines.', 'vendor.html?v=jozi-uncorked'],
+    ['stage', 'Selected dates', 'Shows in San Quentin', 'Productions, comedy nights and festivals in the barn. Watch Instagram for dates.', 'shed.html?s=san-quentin'],
+  ];
+  $('#weekly').innerHTML = weekly.map(([im, w, h, p, href]) => `<a class="wcard" data-reveal data-tilt href="${href}"><img src="${img(im, 900)}" alt="" loading="lazy"><div class="wcard-in"><span class="when">${w}</span><h3>${h}</h3><p>${p}</p></div></a>`).join('');
+
+  const venues = [
+    { id: 'alkatraz', name: 'Alkatraz & Skybar', img: 'cheers', min: 10, max: 60, cap: 'Intimate', text: 'A private space with its own upstairs Skybar. Birthdays, engagements, team dinners.' },
+    { id: 'giniversity', name: 'Pour House mezzanine', img: 'cocktail', min: 6, max: 40, cap: 'Workshops', text: 'Gin-making masterclasses and private tastings above a working distillery.' },
+    { id: 'sq-upstairs', name: 'San Quentin upstairs', img: 'tables', min: 10, max: 30, cap: 'Up to 30', text: 'The barn\'s smaller upstairs room, for boardroom-style sessions and private lunches.' },
+    { id: 'san-quentin', name: 'San Quentin barn', img: 'stage', min: 80, max: 500, cap: 'Up to 500', text: 'A raw industrial barn for weddings, launches, year-ends, productions and festivals.' },
+  ];
+  const occ = ['Birthday', 'Corporate year-end', 'Team-building', 'Wedding or engagement', 'Product launch', 'Kids party'];
+  $('#occ').innerHTML = occ.map((o) => `<button class="fchip" type="button" data-o="${o}" aria-pressed="false">${o}</button>`).join('');
+  $('#venues').innerHTML = venues.map((v) => `<article class="venue" data-id="${v.id}"><img src="${img(v.img, 600)}" alt="" loading="lazy"><div class="venue-b"><div class="top"><h3>${esc(v.name)}</h3><span class="fit"></span></div><span class="cap">${esc(v.cap.toUpperCase())}</span><p>${esc(v.text)}</p><a class="link" style="align-self:flex-start;margin-top:8px" href="#enquire" data-pick="${v.id}">Enquire about this space</a></div></article>`).join('');
+  const range = $('#guests'), gout = $('#gout');
+  function fit() {
+    const n = +range.value;
+    range.style.setProperty('--p', ((n - 10) / 490) * 100 + '%');
+    gout.innerHTML = n + (n >= 500 ? '+' : '') + '<small>guests</small>';
+    const ok = venues.filter((v) => n >= v.min && n <= v.max);
+    const best = ok.sort((a, b) => a.max - b.max)[0];
+    $$('.venue').forEach((el) => {
+      const v = venues.find((x) => x.id === el.dataset.id), good = n >= v.min && n <= v.max;
+      el.classList.toggle('best', best && v.id === best.id);
+      el.classList.toggle('no', !good);
+      $('.fit', el).textContent = best && v.id === best.id ? 'Best fit' : good ? 'Works' : n > v.max ? 'Too small' : 'Too big';
+    });
+    $('#e-guests').value = n;
+  }
+  range.addEventListener('input', fit); fit();
+  $$('#occ .fchip').forEach((b) => b.addEventListener('click', () => {
+    $$('#occ .fchip').forEach((x) => x.setAttribute('aria-pressed', x === b));
+    const preset = { 'Birthday': 40, 'Corporate year-end': 150, 'Team-building': 30, 'Wedding or engagement': 180, 'Product launch': 220, 'Kids party': 25 }[b.dataset.o];
+    if (window.gsap && !reduce) gsap.to(range, { value: preset, duration: .8, ease: 'power3.out', onUpdate: fit });
+    else { range.value = preset; fit(); }
+    const r = $$('#etype input').find((i) => i.value === b.dataset.o); if (r) r.checked = true;
+  }));
+
+  /* enquiry */
+  $('#etype').innerHTML = occ.map((o, i) => `<label class="choice"><input type="radio" name="etype" value="${o}" ${i === 0 ? 'checked' : ''}><span>${o}</span></label>`).join('');
+  $('#e-venue').innerHTML = ['Not sure yet', ...venues.map((v) => v.name)].map((n) => `<option>${esc(n)}</option>`).join('');
+  $$('[data-pick]').forEach((a) => a.addEventListener('click', () => { $('#e-venue').value = venues.find((v) => v.id === a.dataset.pick).name; }));
+  $('#e-date').min = new Date().toISOString().slice(0, 10);
+  $('#enq').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = $('#e-name').value.split(' ')[0];
+    $('.enq-card').innerHTML = `<div class="done-msg"><b>Thanks, ${esc(name)}</b><p class="muted">Your enquiry is with the events office. They'll be in touch with dates and a quote.</p><p class="notice" style="text-align:left">Concept demo: on the live site this lands straight in the events team's inbox.</p></div>`;
+    if (window.gsap && !reduce) gsap.from('.done-msg', { opacity: 0, y: 20, duration: .6 });
+  });
+});
+</script>
+</body>
+</html>

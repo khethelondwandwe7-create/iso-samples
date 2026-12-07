@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>The Sheds · Prison Break Market</title>
+<meta name="theme-color" content="#0d0d0b">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;800;900&family=Big+Shoulders+Stencil+Display:wght@700;800;900&family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+<style>
+  .plan-big { margin-top: 20px; }
+  .slist { display: grid; gap: clamp(90px, 10vw, 150px); }
+  .srow { display: grid; grid-template-columns: 1.1fr .9fr; gap: var(--gap); align-items: center; }
+  .srow:nth-child(even) .srow-img { order: 2; }
+  .srow-img { position: relative; border-radius: var(--r-lg); overflow: hidden; aspect-ratio: 16/11; display: block; }
+  .srow-img img { width: 100%; height: 115%; object-fit: cover; }
+  .srow-img .bigno { position: absolute; left: 26px; bottom: -22px; font: 900 clamp(120px, 14vw, 210px)/1 var(--f-stencil); color: transparent; -webkit-text-stroke: 2px rgba(255,255,255,.9); }
+  .srow-k { display: flex; align-items: center; gap: 14px; font-size: 13px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; margin-bottom: 22px; }
+  .srow-k i { width: 10px; height: 10px; border-radius: 3px; }
+  .srow h2 { font: 800 clamp(48px, 5.6vw, 88px)/.9 var(--f-display); text-transform: uppercase; margin: 0 0 26px; }
+  .srow p { margin: 0 0 26px; color: var(--muted); font-size: 18px; }
+  .srow .meta { display: flex; flex-wrap: wrap; gap: 12px 30px; padding: 22px 0; border-block: 1px solid var(--line); margin-bottom: 36px; font-size: 15px; font-weight: 500; }
+  .srow .meta span { display: inline-flex; align-items: center; gap: 9px; }
+  @media (max-width: 900px) { .srow { grid-template-columns: 1fr; } .srow:nth-child(even) .srow-img { order: 0; } }
+</style>
+</head>
+<body>
+
+<section class="phero">
+  <div class="phero-bg" data-parallax style="background-image:url('https://images.unsplash.com/photo-1533900298318-6b8da08a523e?w=2000&q=70&auto=format&fit=crop')"></div>
+  <div class="wrap">
+    <nav class="crumbs"><a href="index.html">Home</a><span>The Sheds</span></nav>
+    <p class="eyebrow">Eleven buildings · one market</p>
+    <h1 class="display" data-split>The <em>sheds</em></h1>
+    <p class="lede">The market lives in eleven converted industrial buildings, each with its own character, its own crowd and its own hours. Here's the lay of the land.</p>
+  </div>
+</section>
+
+<section class="sec dark" style="padding-top:40px">
+  <div class="wrap">
+    <div class="map-filters" id="map-filters" data-reveal></div>
+    <div class="plan-big" id="plan" data-reveal></div>
+    <p class="notice">Illustrated plan, not to scale. Sheds 01, 02, 03 and 05 have ramps straight from the parking; the rest sit along the inner main path.</p>
+  </div>
+</section>
+
+<section class="sec light">
+  <div class="wrap slist" id="slist"></div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/site.js"></script>
+<script>
+document.addEventListener('pb:ready', () => {
+  const { $, $$, status, esc, pad, mountPlan } = PBUI;
+  const { sheds, vendors, kinds, img } = PB;
+  mountPlan($('#plan'));
+  const filters = [['all', 'All sheds'], ...Object.entries(kinds).map(([k, v]) => [k, v.label])];
+  $('#map-filters').innerHTML = filters.map(([k, l], i) => `<button class="fchip" data-k="${k}" aria-pressed="${i === 0}">${k !== 'all' ? `<i class="k-${k}"></i>` : ''}${esc(l)}</button>`).join('');
+  $$('#map-filters .fchip').forEach((b) => b.addEventListener('click', () => {
+    $$('#map-filters .fchip').forEach((x) => x.setAttribute('aria-pressed', x === b));
+    const k = b.dataset.k;
+    $$('#plan .pl-shed').forEach((g) => g.classList.toggle('dim', k !== 'all' && g.dataset.kind !== k));
+    $$('#slist .srow').forEach((r) => (r.style.display = k === 'all' || r.dataset.kind === k ? '' : 'none'));
+    window.ScrollTrigger && ScrollTrigger.refresh();
+  }));
+  $('#slist').innerHTML = sheds.map((s) => {
+    const st = status(s), n = vendors.filter((v) => v.shed === s.id).length;
+    return `<article class="srow" data-kind="${s.kind}">
+      <a class="srow-img" href="shed.html?s=${s.id}" data-reveal><img data-parallax src="${img(s.img, 1400)}" alt="${esc(s.name)}" loading="lazy"><span class="bigno">${pad(s.no)}</span></a>
+      <div data-reveal>
+        <div class="srow-k"><i class="k-${s.kind}"></i>Shed ${pad(s.no)} · ${esc(kinds[s.kind].label)}</div>
+        <h2>${esc(s.name)}</h2>
+        <p>${esc(s.blurb)}</p>
+        <div class="meta"><span><span class="dot dot-${st.state}"></span>${esc(st.label)}</span>${n > 1 ? `<span>${n} vendors</span>` : ''}${s.booking ? '<span>Booking recommended</span>' : ''}</div>
+        <a class="btn btn-ink" href="shed.html?s=${s.id}">Step inside <svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></a>
+      </div></article>`;
+  }).join('');
+});
+</script>
+</body>
+</html>

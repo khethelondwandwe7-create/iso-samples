@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Plan your visit · Hours, directions & FAQ · Prison Break Market</title>
+<meta name="theme-color" content="#0d0d0b">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;800;900&family=Big+Shoulders+Stencil+Display:wght@700;800;900&family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+<style>
+  .ess { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(22px, 2.4vw, 36px); }
+  .jump { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 46px; }
+  .jump a { height: 46px; padding: 0 20px; border-radius: 999px; border: 1px solid var(--line-d); display: inline-flex; align-items: center; font-size: 14.5px; font-weight: 500; transition: .3s; }
+  .jump a:hover { background: var(--paper); color: var(--ink); }
+  /* planner */
+  .planner { display: grid; grid-template-columns: .95fr 1.05fr; gap: var(--gap); align-items: start; }
+  .q { margin-bottom: 44px; }
+  .q h3 { display: flex; align-items: center; gap: 14px; font: 800 26px/1 var(--f-display); text-transform: uppercase; margin: 0 0 18px; }
+  .q h3 b { font: 900 18px/1 var(--f-stencil); color: var(--signal); }
+  .q .choice-grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+  .q .choice span { padding: 16px 18px; font-size: 15px; }
+  .plan-out { position: sticky; top: 110px; background: var(--ink); color: var(--paper); border-radius: var(--r-lg); padding: clamp(32px, 3.4vw, 52px); min-height: 520px; }
+  .plan-out h3 { font: 800 clamp(34px, 3vw, 46px)/.95 var(--f-display); text-transform: uppercase; margin: 0 0 8px; }
+  .plan-out .sub { color: var(--muted-d); font-size: 15px; margin: 0 0 34px; }
+  .stops { list-style: none; margin: 0; padding: 0; position: relative; }
+  .stops::before { content: ''; position: absolute; left: 39px; top: 10px; bottom: 10px; width: 2px; background: repeating-linear-gradient(180deg, var(--signal) 0 6px, transparent 6px 12px); }
+  .stop { display: grid; grid-template-columns: 80px 1fr; gap: 20px; padding: 14px 0; position: relative; }
+  .stop time { font: 800 24px/1 var(--f-stencil); background: var(--ink); position: relative; z-index: 1; padding: 6px 0; text-align: center; color: var(--signal); }
+  .stop h4 { margin: 0 0 4px; font: 700 13px/1.2 var(--f-body); letter-spacing: .16em; text-transform: uppercase; color: var(--muted-d); }
+  .stop a.vn { font: 800 28px/1.05 var(--f-display); text-transform: uppercase; display: inline-block; transition: color .2s; }
+  .stop a.vn:hover { color: var(--signal); }
+  .stop p { margin: 4px 0 0; font-size: 14.5px; color: #cfcabe; line-height: 1.55; }
+  .plan-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 34px; padding-top: 28px; border-top: 1px solid var(--line-d); }
+  .plan-note { font-size: 13.5px; color: var(--muted-d); margin-top: 18px; }
+  /* getting here */
+  .here { display: grid; grid-template-columns: .85fr 1.15fr; gap: var(--gap); align-items: stretch; }
+  .mapframe { border-radius: var(--r-lg); overflow: hidden; min-height: 480px; background: var(--coal-2); border: 1px solid var(--line-d); }
+  .mapframe iframe { width: 100%; height: 100%; min-height: 480px; border: 0; filter: grayscale(.7) contrast(1.05); }
+  .addr { font: 800 clamp(34px, 3.4vw, 52px)/1 var(--f-display); text-transform: uppercase; margin: 0 0 26px; }
+  .dl { display: grid; gap: 22px; margin: 36px 0 40px; }
+  .dl div { display: grid; grid-template-columns: 130px 1fr; gap: 20px; padding-top: 22px; border-top: 1px solid var(--line-d); }
+  .dl dt { font-size: 12.5px; letter-spacing: .18em; text-transform: uppercase; color: var(--muted-d); padding-top: 3px; }
+  .dl dd { margin: 0; }
+  /* story */
+  .story { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); align-items: center; }
+  .story-imgs { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .story-imgs img { border-radius: var(--r); width: 100%; aspect-ratio: 3/4; object-fit: cover; }
+  .story-imgs img:last-child { margin-top: 80px; }
+  @media (max-width: 1000px) { .planner, .here, .story { grid-template-columns: 1fr; } .plan-out { position: static; } .ess { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 640px) { .ess { grid-template-columns: 1fr; } .dl div { grid-template-columns: 1fr; gap: 6px; } .stop { grid-template-columns: 64px 1fr; } .stops::before { left: 31px; } }
+</style>
+</head>
+<body>
+
+<section class="phero">
+  <div class="phero-bg" data-parallax style="background-image:url('https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=2000&q=70&auto=format&fit=crop')"></div>
+  <div class="wrap">
+    <nav class="crumbs"><a href="index.html">Home</a><span>Plan a visit</span></nav>
+    <p class="eyebrow">Hours · directions · the fine print</p>
+    <h1 class="display" data-split>Plan your <em>escape</em></h1>
+    <p class="lede">Everything you need before you leave the house: who's open when, how to get here, and a planner that builds your day for you.</p>
+    <div class="jump"><a href="#hours">Hours board</a><a href="#planner">Day planner</a><a href="#here">Getting here</a><a href="#faq">FAQ</a><a href="#story">Our story</a></div>
+  </div>
+</section>
+
+<section class="sec dark" style="padding-top:60px">
+  <div class="wrap ess" id="ess"></div>
+</section>
+
+<section class="sec coal" id="hours">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="eyebrow" data-reveal>Hours board</p><h2 class="h2" data-split>Who's open,<br><em>when</em></h2></div>
+      <p class="lede muted" data-reveal>The market trades Wednesday to Sunday; Create Lonehill and Magical Moments also open on Tuesdays. Kitchens close an hour before their shed. Management office: Tuesday to Saturday, 9am to 3pm.</p>
+    </div>
+    <div class="wk" id="wk" data-reveal></div>
+    <div class="wk-legend"><span><i class="k-eat"></i>Eat &amp; drink</span><span><i class="k-make"></i>Make &amp; shop</span><span><i class="k-play"></i>Kids &amp; play</span></div>
+  </div>
+</section>
+
+<section class="sec light" id="planner">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="eyebrow" data-reveal>Day planner</p><h2 class="h2" data-split>Build your<br><em>perfect</em> day</h2></div>
+      <p class="lede muted" data-reveal>Answer four quick questions. We'll line up stops that are actually open when you get there.</p>
+    </div>
+    <div class="planner">
+      <form id="pform" data-reveal>
+        <div class="q"><h3><b>01</b>Who's coming?</h3><div class="choice-grid" data-name="who"></div></div>
+        <div class="q"><h3><b>02</b>What are you in the mood for?</h3><div class="choice-grid" data-name="vibe" data-multi></div></div>
+        <div class="q"><h3><b>03</b>Which day?</h3><div class="choice-grid" data-name="day"></div></div>
+        <div class="q"><h3><b>04</b>Arriving around</h3><div class="choice-grid" data-name="arrive"></div></div>
+      </form>
+      <aside class="plan-out" id="plan-out" aria-live="polite"></aside>
+    </div>
+  </div>
+</section>
+
+<section class="sec dark" id="here">
+  <div class="wrap here">
+    <div>
+      <p class="eyebrow" data-reveal>Getting here</p>
+      <p class="addr" data-reveal>10 Macmillan Road,<br>Glenferness</p>
+      <p class="muted" data-reveal>Between Lonehill and Kyalami, in the north of Johannesburg.</p>
+      <dl class="dl" data-reveal>
+        <div><dt>By car</dt><dd>Turn off Main Road onto Lachlan Road, or come through Glenferness via William Nicol. We're on Google Maps, Apple Maps and Waze as "Prison Break Market".</dd></div>
+        <div><dt>Parking</dt><dd>On-site parking with accessible bays at each shed's ramp, plus overflow parking outside the market on busy weekends.</dd></div>
+        <div><dt>Step-free</dt><dd>Ramps from parking into sheds 1, 2, 3 and 5; the other sheds are along the inner main path.</dd></div>
+      </dl>
+      <div class="btn-row" data-reveal>
+        <a class="btn btn-signal" id="gmaps" target="_blank" rel="noopener">Google Maps ↗</a>
+        <a class="btn btn-ghost" href="https://waze.com/ul?q=Prison%20Break%20Market%20Glenferness&navigate=yes" target="_blank" rel="noopener">Waze ↗</a>
+      </div>
+    </div>
+    <div class="mapframe" data-reveal><iframe id="mapframe" title="Map to Prison Break Market" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+  </div>
+</section>
+
+<section class="sec light" id="faq">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="eyebrow" data-reveal>Good to know</p><h2 class="h2" data-split>Questions,<br><em>answered</em></h2></div>
+      <p class="lede muted" data-reveal>Still stuck? Call the office on <a class="link" href="tel:+27825221739">+27 82 522 1739</a> or email <a class="link" href="mailto:info@prisonbreak.co.za">info@prisonbreak.co.za</a>.</p>
+    </div>
+    <div class="faq" id="faqs" data-reveal></div>
+  </div>
+</section>
+
+<section class="sec concrete" id="story">
+  <div class="wrap story">
+    <div class="story-imgs" data-reveal>
+      <img src="https://images.unsplash.com/photo-1493106641515-6b5631de4bb9?w=800&q=72&auto=format&fit=crop" alt="Hands shaping clay on a wheel" loading="lazy">
+      <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=800&q=72&auto=format&fit=crop" alt="A converted industrial hall" loading="lazy">
+    </div>
+    <div>
+      <p class="eyebrow" data-reveal>Our story</p>
+      <h2 class="h2" data-split>Built to<br>break <em>routine</em></h2>
+      <p class="lede" data-reveal style="margin-top:34px">Prison Break Market is the idea of developer and owner Peter Gillespie: a place midway between a pop-up market and a shopping centre, where crafters make their goods in front of you and teach their trade.</p>
+      <p class="muted" data-reveal>Old industrial buildings were converted shed by shed, and the grounds are dotted with restored, quirky collector's pieces. Today it's home to makers, kitchens, a craft distillery, play spaces and event venues, and Joburg has voted it Best Craft Market three years in a row.</p>
+    </div>
+  </div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/site.js"></script>
+<script>
+document.addEventListener('pb:ready', () => {
+  const { $, $$, nowSA, fmtH, esc, pad, mountWeek, DAYS, shedById, reduce } = PBUI;
+  const { vendors, faqs, market, img } = PB;
+  mountWeek($('#wk'));
+  $('#gmaps').href = market.maps;
+  $('#mapframe').src = market.embed;
+
+  const ic = {
+    free: '<path d="M4 9V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3a3 3 0 0 0 0 6v3a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-3a3 3 0 0 0 0-6z M10 8v8"/>',
+    card: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/>',
+    dog: '<path d="M5 10 4 5l4 2h6l4-2-1 5M6 10c0 5 2 9 6 9s6-4 6-9M10 13h.01M14 13h.01M11 16h2"/>',
+    access: '<circle cx="12" cy="4.5" r="1.8"/><path d="M12 7v6h5l2 6M12 10H8M9 13a5 5 0 1 0 5 6"/>',
+    bolt: '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
+    car: '<path d="M5 17h14M6 17v2M18 17v2M4 13l2-6h12l2 6v4H4zM7 13h.01M17 13h.01"/>',
+  };
+  const ess = [
+    ['free', 'Free entry', 'No gate fee. A few experiences, like MiJump, charge their own entry.'],
+    ['card', 'Cashless', 'Every vendor takes card. Leave the cash at home.'],
+    ['dog', 'Dogs welcome', 'Leashed dogs on the grounds and non-food sheds. Service dogs everywhere.'],
+    ['access', 'Step-free', 'Ramps from parking into sheds 1, 2, 3 and 5, with accessible bays.'],
+    ['bolt', 'Load-shedding proof', 'Our own generator keeps the kitchens and card machines running.'],
+    ['car', 'Easy parking', 'Parking on site, plus overflow outside the market on busy days.'],
+  ];
+  $('#ess').innerHTML = ess.map(([k, h, p]) => `<div class="icard" data-reveal><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ic[k]}</svg></div><h3>${h}</h3><p>${p}</p></div>`).join('');
+
+  $('#faqs').innerHTML = faqs.map(([q, a], i) => `<details ${i === 0 ? 'open' : ''}><summary>${esc(q)}<i></i></summary><div class="ans">${esc(a)}</div></details>`).join('');
+
+  /* ---------- day planner ---------- */
+  const t = nowSA();
+  const marketDays = [3, 4, 5, 6, 0];
+  const defaultDay = marketDays.includes(t.day) ? t.day : 6;
+  const opts = {
+    who: [['solo', 'Just me', 'Browse at my own pace'], ['couple', 'The two of us', 'Date-day energy'], ['family', 'Family with kids', 'Little ones in tow'], ['friends', 'A group of friends', 'The more the merrier']],
+    vibe: [['eat', 'Eat', 'Thirty-plus kitchens'], ['make', 'Make something', 'Hands-on workshops'], ['shop', 'Shop makers', 'Handmade finds'], ['play', 'Play', 'Trampolines & games'], ['drink', 'Drinks', 'Gin, wine, craft beer']],
+    day: marketDays.map((d) => [String(d), DAYS[d], d === t.day ? 'Today' : '']),
+    arrive: [['9.5', 'Morning', '9:30am'], ['12', 'Midday', '12pm'], ['14.5', 'Afternoon', '2:30pm'], ['17', 'Evening', '5pm']],
+  };
+  const sel = { who: 'couple', vibe: ['eat', 'make'], day: String(defaultDay), arrive: '9.5' };
+  $$('#pform [data-name]').forEach((g) => {
+    const name = g.dataset.name, multi = g.hasAttribute('data-multi');
+    g.innerHTML = opts[name].map(([v, l, s]) => `<label class="choice"><input type="${multi ? 'checkbox' : 'radio'}" name="${name}" value="${v}" ${(multi ? sel[name].includes(v) : sel[name] === v) ? 'checked' : ''}><span>${esc(l)}${s ? `<small>${esc(s)}</small>` : ''}</span></label>`).join('');
+  });
+  $('#pform').addEventListener('change', () => {
+    const f = new FormData($('#pform'));
+    sel.who = f.get('who'); sel.vibe = f.getAll('vibe'); sel.day = f.get('day'); sel.arrive = f.get('arrive');
+    build();
+  });
+
+  const V = (id) => vendors.find((v) => v.id === id);
+  const ACT = {
+    coffee: { h: 'Coffee & something sweet', c: ['bettinas-cafe', 'the-holy-crepe', 'sweet-baguette'], d: .75, why: 'Ease in with coffee and a pastry before the crowds.' },
+    make: { h: 'Make something', c: ['coco-craft-studio', 'awwthentic-studios', 'meringue-jewellery', 'create-lonehill'], kids: ['dipity-slimes', 'arts-and-crafts-cafe', 'create-lonehill'], d: 2, why: 'Book a seat and leave with something you made.' },
+    shop: { h: 'Browse the makers', c: ['mintaka-handbags', 'acorn-and-anvil', 'wholg8-and-co', 'borilla-glass', 'afroarts'], d: 1, why: 'Watch them work, then take a piece home.' },
+    play: { h: 'Let the kids loose', c: ['mijump', 'magical-moments', 'rgb-arena'], d: 1.25, why: 'Burn off energy while you catch your breath.' },
+    lunch: { h: 'Lunch', c: ['tooth-peak', 'seoul-food', 'tortillaz', 'maria-s-mediterranean', 'calda-pizza', 'souvlucky-greek-kitchen'], d: 1.25, why: 'Grab a table and order from three different kitchens.' },
+    dinner: { h: 'Dinner on the deck', c: ['calda-pizza', 'braai-d-and-boujee', 'che-cantina', 'the-smoke-house', 'thyme-and-tide'], d: 1.5, why: 'The Yard Eatery and Pour House kitchens run into the evening.' },
+    drink: { h: 'Drinks', c: ['the-noble-experiment', 'jozi-uncorked', 'the-side-bar'], d: 1.25, why: 'A gin tasting, a wine flight or a cold one on tap.' },
+    sweet: { h: 'Something sweet', c: ['latita-gelato', 'swirl-sa', 'the-pancake-pantry', 'bubble-and-freak'], d: .5, why: 'Because the day isn\'t over until there\'s gelato.' },
+  };
+  function openAt(v, day, h, dur) {
+    const s = shedById[v.shed];
+    if (!s.hours) return false;
+    const hrs = s.hours[day];
+    return !!hrs && h >= hrs[0] && h + Math.min(dur, .75) <= hrs[1];
+  }
+  function build() {
+    const day = +sel.day, start = +sel.arrive, who = sel.who;
+    const vibes = new Set(sel.vibe);
+    if (who === 'family') vibes.add('play');
+    const seq = [];
+    if (start < 11) seq.push('coffee');
+    ['make', 'shop', 'play'].forEach((k) => vibes.has(k) && seq.push(k));
+    if (vibes.has('eat') || seq.length < 2) seq.splice(Math.min(seq.length, start < 11 ? 2 : 1), 0, 'meal');
+    if (vibes.has('drink') && who !== 'family') seq.push('drink');
+    if (who === 'family' || vibes.has('eat')) seq.push('sweet');
+    let h = start, used = new Set(), stops = [], skipped = [];
+    const seed = (who.length + sel.vibe.join('').length + day) % 3;
+    for (let key of seq) {
+      if (key === 'meal') key = h >= 16.5 ? 'dinner' : 'lunch';
+      const a = ACT[key];
+      const pool = (who === 'family' && a.kids ? a.kids : a.c).map(V).filter(Boolean);
+      const rot = pool.slice(seed % pool.length).concat(pool.slice(0, seed % pool.length));
+      const v = rot.find((x) => !used.has(x.id) && openAt(x, day, h, a.d));
+      if (!v) { skipped.push(a.h); continue; }
+      used.add(v.id);
+      stops.push({ h, a, v });
+      h += a.d + .25;
+      if (stops.length >= 5) break;
+    }
+    const whoLabel = opts.who.find((o) => o[0] === who)[1];
+    const out = $('#plan-out');
+    if (!stops.length) {
+      out.innerHTML = `<h3>Not much on at that time</h3><p class="sub">Most sheds are closed then. Try an earlier arrival, or pick Saturday for the longest hours.</p>`;
+      return;
+    }
+    out.innerHTML = `<h3>${esc(DAYS[day])} at the market</h3><p class="sub">${esc(whoLabel)} · ${stops.length} stops · arriving ${fmtH(start)}</p>
+      <ol class="stops">${stops.map(({ h, a, v }) => { const s = shedById[v.shed]; return `<li class="stop"><time>${fmtH(Math.round(h * 4) / 4).replace(/(am|pm)/, '<small style="font-size:.55em">$1</small>')}</time><div><h4>${esc(a.h)} · Shed ${pad(s.no)}</h4><a class="vn" href="vendor.html?v=${v.id}">${esc(v.name)}</a><p>${esc(a.why)}</p></div></li>`; }).join('')}</ol>
+      <div class="plan-actions"><a class="btn btn-signal btn-sm" id="wa" target="_blank" rel="noopener">Send to WhatsApp</a><button class="btn btn-ghost btn-sm" id="cp">Copy plan</button></div>
+      ${skipped.length ? `<p class="plan-note">Left out: ${esc(skipped.join(', '))}. Nothing in that category is open at that time on ${esc(DAYS[day])}.</p>` : ''}`;
+    const text = `My Prison Break Market plan for ${DAYS[day]}:\n` + stops.map(({ h, a, v }) => `${fmtH(Math.round(h * 4) / 4)} ${a.h}: ${v.name} (Shed ${pad(shedById[v.shed].no)})`).join('\n') + `\n\n${market.address}`;
+    $('#wa').href = 'https://wa.me/?text=' + encodeURIComponent(text);
+    $('#cp').addEventListener('click', async (e) => { try { await navigator.clipboard.writeText(text); e.target.textContent = 'Copied'; } catch {} });
+    if (window.gsap && !reduce) gsap.from($$('.stop', out), { opacity: 0, x: -20, duration: .5, stagger: .08, ease: 'power2.out' });
+  }
+  build();
+});
+</script>
+</body>
+</html>
